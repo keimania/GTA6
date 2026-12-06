@@ -10,7 +10,7 @@
       if (saved) document.querySelector('meta[name="color-scheme"]').content = saved;
     } catch {}
   </script>
-  <title>멀티 엔딩 분기 &amp; 해피엔딩 조건 — GTA 6 공략</title>
+  <title>멀티 엔딩 분기 · 프로파일 세탁 · 100% 달성 가이드 — GTA 6 공략</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./assets/maps/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./css/style.css">
@@ -38,12 +38,12 @@
   <main>
     <section class="progress-panel" aria-labelledby="endings-hero-title">
       <div class="tag-row">
-        <span class="tag tag-bad">⚠️ 후반부 스토리 스포일러 포함</span>
-        <span class="tag tag-happy">❤️ 진엔딩 &amp; 7대 분기 총정리</span>
+        <span class="tag tag-bad">⚠️ 후반부 스토리 스포일러 주의</span>
+        <span class="tag tag-happy">❤️ 진엔딩 공식 · 프로파일 복구 · 100% 체크리스트</span>
       </div>
-      <h1 id="endings-hero-title" class="hero-title">멀티 엔딩 분기 완벽 가이드</h1>
+      <h1 id="endings-hero-title" class="hero-title">멀티 엔딩 7대 분기 &amp; 엔딩 후 100% 마스터 가이드</h1>
       <p style="font-size:0.9rem;color:var(--text-muted)">
-        스포일러 없이 플레이 중에 해피엔딩만 보고 싶다면 <a href="./walkthrough.html">메인 공략</a>의 <strong>❤️ 표시</strong>만 그대로 따라가세요. 아래는 엔딩 분기 메커니즘과 다른 루트 조건 설명입니다.
+        스포일러 없이 플레이 중에 해피엔딩만 보고 싶다면 <a href="./walkthrough.html">메인 공략</a>의 <strong>❤️ 표시</strong>만 그대로 따라가세요. 아래는 엔딩을 가르는 4대 누적 시스템 복구법, 전체 분기 비교, 엔딩 이후 100% 달성([A Long Road]) 완벽 정리입니다.
       </p>
       <div class="callout callout-danger">
         🚨 <strong>필수 수동 저장 타이밍:</strong> Ch.5 <strong>[정직한 에이브 / 수수료 송금 (Pay Abe’s Fee)]</strong> 직전! 이 지점을 지나 [보호 구금]에 들어가면 엔딩까지 직행하며 임무 다시하기가 불가능합니다.
@@ -52,7 +52,7 @@
 
     <section aria-labelledby="happy-detail-heading">
       <div class="section-head">
-        <h2 id="happy-detail-heading">❤️ 표준 해피엔딩 (진엔딩) 달성 공식</h2>
+        <h2 id="happy-detail-heading">❤️ 표준 해피엔딩 (진엔딩: 2년 후 재회) 달성 공식</h2>
       </div>
       <div id="happy-ending-detail" class="card"></div>
       <div style="margin-top:0.85rem">
@@ -69,28 +69,59 @@
       </div>
     </section>
 
+    <section aria-labelledby="pillars-deepdive-heading">
+      <div class="section-head">
+        <h2 id="pillars-deepdive-heading">📊 엔딩을 결정하는 4대 시스템 심층 해설 &amp; 복구(세탁)법</h2>
+        <span class="section-note">범죄 프로파일이 사이코로 떨어졌을 때 되돌리는 법 포함</span>
+      </div>
+      <div class="grid-host">
+        <div id="pillar-deepdive-grid" class="card-grid"></div>
+      </div>
+    </section>
+
     <section aria-labelledby="all-branches-heading">
       <div class="section-head">
-        <h2 id="all-branches-heading">🔀 전체 멀티 엔딩 분기 비교 (스포일러 열람)</h2>
-        <span class="section-note">원할 때만 펼쳐서 확인하세요</span>
+        <h2 id="all-branches-heading">🔀 전체 7대 멀티 엔딩 분기 매트릭스 &amp; 상세 결말</h2>
+        <span class="section-note">스포일러 방지를 위해 접혀 있습니다 — 원할 때만 펼쳐보세요</span>
       </div>
       <details class="guide-accordion">
         <summary>
-          <span>전체 7대 엔딩 루트 조건 &amp; 결말 펼쳐보기 (스포일러 주의)</span>
+          <span>전체 7대 엔딩 루트 비교표 &amp; 결말 펼쳐보기 (스포일러 주의)</span>
           <span class="tag tag-bad">스포일러</span>
         </summary>
         <div class="accordion-body">
-          <div class="grid-host">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">엔딩 명칭</th>
+                  <th scope="col">루트</th>
+                  <th scope="col">생존/관계 결과</th>
+                  <th scope="col">핵심 발동 조건</th>
+                </tr>
+              </thead>
+              <tbody id="ending-matrix-tbody"></tbody>
+            </table>
+          </div>
+          <div class="grid-host" style="margin-top:0.5rem">
             <div id="ending-branches-list" class="card-grid"></div>
           </div>
         </div>
       </details>
     </section>
+
+    <section aria-labelledby="postgame-heading">
+      <div class="section-head">
+        <h2 id="postgame-heading">🏁 엔딩 후 프리롬(Post-Game) &amp; 100% 트로피 [A Long Road] 가이드</h2>
+        <span class="section-note">영구 소실 항목 0개 · 꼭 채워야 하는 100% 항목 vs 여유 버퍼 항목</span>
+      </div>
+      <div id="postgame-100-host" class="card"></div>
+    </section>
   </main>
 
   <footer class="site-footer">
-    <span>GTA 6 멀티 엔딩 분기 가이드</span>
-    <a href="./walkthrough.html">메인 미션 공략으로 돌아가기 →</a>
+    <span>GTA 6 멀티 엔딩 분기 &amp; 100% 마스터 가이드 (v3.0)</span>
+    <a href="./walkthrough.html">메인 미션 상세 공략으로 돌아가기 →</a>
   </footer>
 
   <nav class="mobile-nav" aria-label="모바일 하단 메뉴">

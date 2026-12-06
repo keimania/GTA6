@@ -4,6 +4,7 @@
   const STORAGE_KEYS = {
     missions: 'gta6_completed_missions_v1',
     pillars: 'gta6_happy_pillars_v1',
+    missables: 'gta6_missables_v1',
     lastVisited: 'gta6_last_mission_v1',
     theme: 'color-scheme'
   };
@@ -159,6 +160,7 @@
           exportedAt: new Date().toISOString(),
           missions: safeParse(STORAGE_KEYS.missions, []),
           pillars: safeParse(STORAGE_KEYS.pillars, []),
+          missables: safeParse(STORAGE_KEYS.missables, []),
           lastVisited: safeParse(STORAGE_KEYS.lastVisited, null)
         };
         const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
@@ -182,6 +184,7 @@
           const data = JSON.parse(text);
           if (Array.isArray(data.missions)) safeSave(STORAGE_KEYS.missions, data.missions);
           if (Array.isArray(data.pillars)) safeSave(STORAGE_KEYS.pillars, data.pillars);
+          if (Array.isArray(data.missables)) safeSave(STORAGE_KEYS.missables, data.missables);
           if (data.lastVisited) safeSave(STORAGE_KEYS.lastVisited, data.lastVisited);
           if (importStatus) importStatus.textContent = '진행도 복원 완료! 새로고침하여 반영합니다.';
           setTimeout(() => location.reload(), 600);
@@ -196,6 +199,7 @@
       resetBtn.addEventListener('click', () => {
         safeSave(STORAGE_KEYS.missions, []);
         safeSave(STORAGE_KEYS.pillars, []);
+        safeSave(STORAGE_KEYS.missables, []);
         safeSave(STORAGE_KEYS.lastVisited, null);
         location.reload();
       });
@@ -226,8 +230,196 @@
       const found = missions.find((m) => m.id === last);
       if (found) {
         continueEl.textContent = `이어보기: [${found.order}] ${found.koTitle}`;
-        continueEl.href = `./walkthrough.html#${found.id}`;
+        continueEl.href = `./walkthrough.html?open=${encodeURIComponent(found.id)}#${found.id}`;
       }
+    }
+
+    // Chapter 1~5 Roadmap Cards
+    const chaptersHost = document.getElementById('home-chapters-roadmap');
+    const chapters = window.GTA6_DATA?.chapters || [];
+    if (chaptersHost && chapters.length) {
+      chaptersHost.innerHTML = chapters
+        .map((ch) => {
+          const chMain = mainMissions.filter((m) => m.chapter === ch.id);
+          const chDone = chMain.filter((m) => completedSet.has(m.id)).length;
+          const chPct = chMain.length ? Math.round((chDone / chMain.length) * 100) : 0;
+          return `
+            <article class="card">
+              <div class="tag-row" style="justify-content:space-between">
+                <span class="tag tag-main">Chapter ${escapeHtml(ch.number)}</span>
+                <span class="tag tag-neutral">${chDone} / ${chMain.length} (${chPct}%)</span>
+              </div>
+              <h3>${escapeHtml(ch.koTitle)}</h3>
+              <p style="font-size:0.8rem;color:var(--text-muted);margin-top:-0.25rem">${escapeHtml(ch.enTitle)} · ${escapeHtml(ch.region)}</p>
+              <div class="progress-bar-wrap" aria-hidden="true" style="height:7px">
+                <div class="progress-bar-fill" style="width:${chPct}%"></div>
+              </div>
+              <p style="font-size:0.85rem;color:var(--text-main)">${escapeHtml(ch.summary)}</p>
+              <a href="./walkthrough.html#${escapeHtml(ch.id)}" style="font-size:0.84rem;font-weight:800;margin-top:auto">이 챕터 공략 열기 →</a>
+            </article>`;
+        })
+        .join('');
+    }
+
+    // Missables 8-point checklist
+    const missablesHost = document.getElementById('missables-timeline-list');
+    if (missablesHost && Array.isArray(cfg.missableTimeline)) {
+      const doneMissables = new Set(safeParse(STORAGE_KEYS.missables, []));
+      missablesHost.innerHTML = cfg.missableTimeline
+        .map(
+          (ms) => `
+          <label class="pillar-check">
+            <input type="checkbox" data-missable-id="${escapeHtml(ms.id)}" ${doneMissables.has(ms.id) ? 'checked' : ''}>
+            <div>
+              <div class="tag-row" style="margin-bottom:0.2rem"><span class="tag tag-warn">${escapeHtml(ms.when)}</span></div>
+              <div class="pillar-title">${escapeHtml(ms.item)}</div>
+              <div class="pillar-desc">${escapeHtml(ms.benefit)}</div>
+            </div>
+          </label>`
+        )
+        .join('');
+
+      missablesHost.querySelectorAll('input[data-missable-id]').forEach((cb) => {
+        cb.addEventListener('change', () => {
+          const set = new Set(safeParse(STORAGE_KEYS.missables, []));
+          if (cb.checked) set.add(cb.dataset.missableId);
+          else set.delete(cb.dataset.missableId);
+          safeSave(STORAGE_KEYS.missables, [...set]);
+        });
+      });
+    }
+
+    // Global cross-page search on Home
+    const globalInput = document.getElementById('global-search-input');
+    const globalForm = document.getElementById('global-search-form');
+    const globalResults = document.getElementById('global-search-results');
+
+    function runGlobalSearch() {
+      if (!globalInput || !globalResults) return;
+      const q = globalInput.value.trim().toLowerCase();
+      if (!q) {
+        globalResults.hidden = true;
+        globalResults.innerHTML = '';
+        return;
+      }
+
+      const hits = [];
+
+      // Search missions
+      for (const m of missions) {
+        const text = [m.koTitle, m.enTitle, m.region, m.happyEndingNote, m.missableNote, m.safeCode, m.reward, ...(m.summaryBullets || []), ...(m.steps || [])].join(' ').toLowerCase();
+        if (text.includes(q)) {
+          hits.push({
+            badge: m.type === 'side' ? '★ 추천 사이드' : `메인 ${m.order}`,
+            badgeCls: m.type === 'side' ? 'tag-side' : 'tag-main',
+            title: `${m.koTitle} (${m.enTitle})`,
+            desc: (m.summaryBullets && m.summaryBullets[0]) || m.region,
+            href: `./walkthrough.html?open=${encodeURIComponent(m.id)}#${m.id}`
+          });
+        }
+        if (hits.length >= 8) break;
+      }
+
+      // Search tips & safe codes & weapons
+      const tips = window.GTA6_DATA?.tips;
+      if (tips && hits.length < 12) {
+        for (const s of tips.safeCodes || []) {
+          if ([s.location, s.region, s.code, s.note].join(' ').toLowerCase().includes(q)) {
+            hits.push({
+              badge: `금고 ${s.code}`,
+              badgeCls: 'tag-warn',
+              title: s.location,
+              desc: `${s.region} · 비밀번호: ${s.code}`,
+              href: './tips.html#safe-codes-heading'
+            });
+          }
+        }
+        for (const w of tips.recommendedWeapons || []) {
+          if ([w.name, w.tier, w.where, w.usage].join(' ').toLowerCase().includes(q)) {
+            hits.push({
+              badge: w.tier,
+              badgeCls: 'tag-happy',
+              title: w.name,
+              desc: w.where,
+              href: './tips.html#weapons-heading'
+            });
+          }
+        }
+        for (const mm of tips.moneyMethods || []) {
+          if ([mm.phase, mm.title, mm.payout, ...(mm.bullets || [])].join(' ').toLowerCase().includes(q)) {
+            hits.push({
+              badge: '💰 돈벌이',
+              badgeCls: 'tag-happy',
+              title: mm.title,
+              desc: mm.payout,
+              href: './tips.html#money-heading'
+            });
+          }
+        }
+      }
+
+      // Search culture articles, slang, brands
+      const culture = window.GTA6_DATA?.culture;
+      if (culture && hits.length < 16) {
+        for (const a of culture.articles || []) {
+          if ([a.tag, a.title, a.subtitle, a.lead, ...(a.points || [])].join(' ').toLowerCase().includes(q)) {
+            hits.push({
+              badge: '🇺🇸 문화해설',
+              badgeCls: 'tag-side',
+              title: a.title,
+              desc: a.subtitle,
+              href: `./culture.html#${a.id}`
+            });
+          }
+          if (hits.length >= 16) break;
+        }
+        for (const sl of culture.slang || []) {
+          if ([sl.term, sl.origin, sl.meaning].join(' ').toLowerCase().includes(q)) {
+            hits.push({
+              badge: '🗣️ 슬랭',
+              badgeCls: 'tag-neutral',
+              title: sl.term,
+              desc: sl.meaning,
+              href: './culture.html#culture-slang-heading'
+            });
+          }
+          if (hits.length >= 18) break;
+        }
+      }
+
+      globalResults.hidden = false;
+      globalResults.innerHTML = hits.length
+        ? hits
+            .slice(0, 12)
+            .map(
+              (h) => `
+              <a class="ext-card" href="${escapeHtml(h.href)}" style="padding:0.7rem 0.85rem">
+                <div class="tag-row">
+                  <span class="tag ${h.badgeCls}">${escapeHtml(h.badge)}</span>
+                  <strong style="color:var(--text-strong);font-size:0.92rem">${escapeHtml(h.title)}</strong>
+                </div>
+                <p style="font-size:0.83rem;color:var(--text-muted)">${escapeHtml(h.desc)}</p>
+              </a>`
+            )
+            .join('')
+        : '<div class="card" style="padding:0.7rem"><p style="font-size:0.88rem">일치하는 검색 결과가 없습니다.</p></div>';
+    }
+
+    if (globalInput) {
+      globalInput.addEventListener('input', runGlobalSearch);
+      globalInput.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          if (event.isComposing || event.keyCode === 229) return;
+          runGlobalSearch();
+        }
+      });
+    }
+    if (globalForm) {
+      globalForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        runGlobalSearch();
+      });
     }
 
     // Happy ending 4-pillar checklist
@@ -602,6 +794,18 @@
 
     updateProgressUI();
     renderAllChapters();
+
+    // Auto-open mission detail modal when navigated via explicit ?open=<missionId>
+    const params = new URLSearchParams(location.search);
+    const openId = params.get('open');
+    if (openId && missions.some((m) => m.id === openId)) {
+      const ch = missions.find((m) => m.id === openId)?.chapter;
+      if (ch) {
+        const chEl = document.getElementById(ch);
+        if (chEl) chEl.open = true;
+      }
+      openMissionModal(openId);
+    }
   }
 
   // ==================== PAGE: TIPS ====================
@@ -737,6 +941,26 @@
               )
               .join('')
           : '<div class="card"><p>검색어에 맞는 잠입·비살상 팁이 없습니다.</p></div>';
+      }
+
+      // 3.5 Police BOLO, vehicles, stats & permanent buffs
+      const policeHost = document.getElementById('police-vehicles-grid');
+      if (policeHost) {
+        const items = (tips.policeAndVehicles || []).filter((p) =>
+          matchText([p.badge, p.title, ...(p.bullets || [])])
+        );
+        policeHost.innerHTML = items.length
+          ? items
+              .map(
+                (p) => `
+                <article class="card">
+                  <div class="tag-row"><span class="tag ${p.badge.includes('히든') ? 'tag-warn' : 'tag-side'}">${escapeHtml(p.badge)}</span></div>
+                  <h3>${escapeHtml(p.title)}</h3>
+                  <ul class="bullet-list">${(p.bullets || []).map((b) => `<li>${escapeHtml(b)}</li>`).join('')}</ul>
+                </article>`
+              )
+              .join('')
+          : '<div class="card"><p>검색어에 맞는 경찰·차량·스탯 팁이 없습니다.</p></div>';
       }
 
       // 4. PS5 controls & system rules
@@ -1010,6 +1234,36 @@
       `;
     }
 
+    const pillarDiveHost = document.getElementById('pillar-deepdive-grid');
+    if (pillarDiveHost && Array.isArray(data.pillarDeepDive)) {
+      pillarDiveHost.innerHTML = data.pillarDeepDive
+        .map(
+          (p) => `
+          <article class="card">
+            <div class="tag-row"><span class="tag tag-main">${escapeHtml(p.badge)}</span></div>
+            <h3>${escapeHtml(p.title)}</h3>
+            <ul class="bullet-list">${(p.bullets || []).map((b) => `<li>${escapeHtml(b)}</li>`).join('')}</ul>
+          </article>`
+        )
+        .join('');
+    }
+
+    const matrixBody = document.getElementById('ending-matrix-tbody');
+    if (matrixBody && Array.isArray(data.branches)) {
+      matrixBody.innerHTML = data.branches
+        .map((b) => {
+          const badgeClass = b.badge === 'best' ? 'tag-happy' : b.badge === 'mixed' ? 'tag-warn' : 'tag-bad';
+          return `
+            <tr>
+              <td><strong>${escapeHtml(b.name)}</strong></td>
+              <td><span class="tag ${badgeClass}">${escapeHtml(b.route || '')}</span></td>
+              <td>${escapeHtml(b.survivors || '')}</td>
+              <td>${escapeHtml(b.conditions)}</td>
+            </tr>`;
+        })
+        .join('');
+    }
+
     const branchHost = document.getElementById('ending-branches-list');
     if (branchHost) {
       branchHost.innerHTML = data.branches
@@ -1018,13 +1272,34 @@
           const badgeLabel = b.badge === 'best' ? '진엔딩' : b.badge === 'mixed' ? '혼합/우회' : '배드/비극';
           return `
             <article class="card">
-              <div class="tag-row"><span class="tag ${badgeClass}">${badgeLabel}</span></div>
+              <div class="tag-row">
+                <span class="tag ${badgeClass}">${badgeLabel}</span>
+                ${b.route ? `<span class="tag tag-neutral">${escapeHtml(b.route)}</span>` : ''}
+              </div>
               <h3>${escapeHtml(b.name)}</h3>
               <p><strong>달성 조건:</strong> ${escapeHtml(b.conditions)}</p>
               <p style="color:var(--text-muted)"><strong>결과:</strong> ${escapeHtml(b.result)}</p>
             </article>`;
         })
         .join('');
+    }
+
+    const postHost = document.getElementById('postgame-100-host');
+    if (postHost && data.postGame100) {
+      const pg = data.postGame100;
+      postHost.innerHTML = `
+        <div class="tag-row"><span class="tag tag-side">골드 트로피: A Long Road (35개 과제)</span><span class="tag tag-happy">영구 소실 0개</span></div>
+        <h3>${escapeHtml(pg.title)}</h3>
+        <p>${escapeHtml(pg.summary)}</p>
+        <div class="detail-block" style="margin-top:0.35rem">
+          <h2>🔴 스킵 불가! 100% 전수 채워야 하는 과제</h2>
+          <ul class="bullet-list">${(pg.strictItems || []).map((i) => `<li>${escapeHtml(i)}</li>`).join('')}</ul>
+        </div>
+        <div class="detail-block" style="margin-top:0.35rem">
+          <h2>🟢 여유 버퍼 제공! 일부만 채워도 인정되는 과제</h2>
+          <ul class="bullet-list">${(pg.lenientItems || []).map((i) => `<li>${escapeHtml(i)}</li>`).join('')}</ul>
+        </div>
+      `;
     }
   }
 

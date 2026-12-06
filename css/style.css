@@ -520,6 +520,16 @@ main {
   gap: 0.5rem;
 }
 
+.global-search-results {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.global-search-results[hidden] {
+  display: none;
+}
+
 .search-input {
   flex: 1;
   min-height: 44px;

@@ -290,6 +290,59 @@ window.GTA6_DATA.culture = {
         '린(Lean / Purple Drank): 처방전 코데인 기침 시럽에 탄산음료(Sprite = 게임 내 Sprunk)와 사탕을 섞어 스티로폼 컵 두 겹(Double Cup)에 마시는 미국 남부 힙합의 악명 높은 약물 문화로, Ch.2~3 주변 인물과 라디오 풍자에 자주 언급됩니다.'
       ],
       gameLink: 'Ch.3 [잭 오브 하츠] · 드레콴/부비 아이크 · 더 다임즈(The Dimez) 라인'
+    },
+    {
+      id: 'nc-fl-sports-tailgate',
+      category: 'nc-fl',
+      tag: 'NC 비교 · 미국 스포츠 문화',
+      title: 'NC ‘Tobacco Road’ 대학농구 vs 플로리다 ‘The Swamp’ 대학풋볼 & 테일게이팅',
+      subtitle: '프로팀보다 대학팀(NCAA)에 목숨 거는 미국 남부 스포츠 광기와 픽업트럭 파티',
+      lead: '노스캐롤라이나에서 UNC·Duke·NC State의 대학농구 라이벌전(Tobacco Road) 열기를 보셨다면, 플로리다(레오니다)에서는 그 열기가 고스란히 [대학 미식축구(UF Gators ‘The Swamp’ · FSU · Miami Hurricanes ‘The U’)]와 경기장 주차장 바비큐 파티인 테일게이팅(Tailgating)으로 폭발합니다.',
+      points: [
+        '픽업트럭 짐칸(Tailgate) 문화: 경기 시작 5~6시간 전부터 주차장에 픽업트럭 수천 대가 모여 그릴에 고기를 굽고 아이스박스 맥주를 마시는 남부 주말 의식입니다. 작중 스포츠 바·라디오 토크쇼와 NPC 모자/유니폼 패러디의 핵심 배경입니다.',
+        '마이애미 “The U”의 악동 이미지: 1980~90년대 마이애미 대학교 풋볼팀은 화려한 세리머니와 거친 스트리트 스웨그로 미국 스포츠계 최대 악동이자 힙합 아이콘이었으며, 바이스 시티 스포츠 문화 풍자의 직접적 모델입니다.'
+      ],
+      gameLink: '바이스 시티 스포츠 바 · 라디오 스포츠 토크 · 트럭 테일게이트 NPC 이벤트'
+    },
+    {
+      id: 'nc-fl-hurricane-waffle-publix',
+      category: 'nc-fl',
+      tag: '남부 생활사 · 재난 문화',
+      title: '허리케인 파티 · FEMA ‘와플하우스 지수’ · 남부 마트 성지 Publix(Pub Sub)',
+      subtitle: 'NC·플로리다 해안 거주민이라면 누구나 공감하는 미국 남동부 일상 디테일',
+      lead: '대서양 허리케인 길목에 있는 노스캐롤라이나와 플로리다 주민들에게 태풍 시즌은 공포이자 기묘한 지역 축제의 시간입니다.',
+      points: [
+        '허리케인 파티(Hurricane Party): 대피령에도 집에 남기로 한 이웃들이 정전에 대비해 냉동실 고기와 맥주를 한꺼번에 해치우는 플로리다 전통(?) 문화로, 스냅매틱 영상 속 폭풍우 속 제트스키·파티 기행의 실제 모티프입니다.',
+        '와플하우스 지수(Waffle House Index): 미국 연방재난관리청(FEMA)이 실제로 참고하는 비공식 척도입니다! 24시간 연중무휴인 남부의 상징 와플하우스가 정상 영업(초록) → 제한 메뉴(노랑) → 폐쇄(빨강: 도시 괴멸급 재난!)로 재난 심각도를 가늠합니다.',
+        'Publix와 “Pub Sub” 신앙: NC에 Harris Teeter와 Food Lion이 있다면 플로리다에는 절대적 종교에 가까운 마트 체인 [Publix]와 즉석 샌드위치(Chicken Tender Pub Sub)가 있습니다. 작중 마트 델리 코너와 식료품 쇼핑 디테일의 원본입니다.'
+      ],
+      gameLink: '스냅매틱 폭풍 기행 영상 · 마트/편의점 식료품 구매 회복 시스템'
+    },
+    {
+      id: 'law-little-havana-cuban',
+      category: 'law',
+      tag: '정치사회학 · 이민사',
+      title: '리틀 하바나(Little Havana) 쿠바 망명자 사회와 ‘카페시토(Cafecito)’ 정치학',
+      subtitle: '왜 마이애미 라틴 커뮤니티는 캘리포니아·텍사스 히스패닉과 정치·경제 지형이 전혀 다른가',
+      lead: '미국 타 지역에서 히스패닉은 주로 노동·이민 이슈 중심의 진보 성향으로 묶이곤 하지만, 마이애미(바이스 시티)의 주류인 쿠바·베네수엘라계는 반공(反共) 망명자 역사 덕분에 미국에서 가장 강력한 보수·친기업·정치 로비 세력을 형성하고 있습니다.',
+      points: [
+        'Calle Ocho(8번가)와 벤타니타(Ventanita): 길가로 난 작은 창문(Ventanita)에서 설탕을 듬뿍 넣은 에스프레소 [카페시토(Cafecito)]를 홀짝이며 도미노 게임과 지역 정치를 논하는 마이애미 고유의 거리 풍경입니다.',
+        '경제·권력 상층부 장악: 단순 이민 노동자가 아니라 은행장, 유력 변호사(작중 에이브 곤잘레스 등), 경찰 고위직, 부동산 재벌 상당수가 히스패닉 엘리트인 바이스 시티 특유의 권력 구도를 이해하는 핵심 열쇠입니다.'
+      ],
+      gameLink: 'Ch.3~5 라울 · 에이브 곤잘레스 · 멘데스 등 바이스 시티 권력층 서사'
+    },
+    {
+      id: 'sub-cruise-portmiami',
+      category: 'subculture',
+      tag: '해양관광 · 역외금융',
+      title: '세계 크루즈 수도 ‘PortMiami’와 카리브해 역외 조세회피처(Offshore)',
+      subtitle: 'Ch.5 [도기 백] 초대형 크루즈선 잠입과 해상 카르텔 물류의 현실 모델',
+      lead: '마이애미항(PortMiami)은 전 세계 초대형 크루즈선들이 집결하는 명실상부한 “세계 크루즈의 수도(Cruise Capital of the World)”이자 거대 컨테이너 무역항입니다.',
+      points: [
+        '떠다니는 라스베이거스: 아파트 단지 크기의 초호화 크루즈선 최상층에 실제 러닝 트랙, 워터파크, 스파가 들어선 풍경은 Ch.5 [도기 백] 미션의 무대 그대로입니다.',
+        '카리브해 역외 금융(케이맨 제도·바하마·파나마): 마이애미 앞바다 너머 카리브해 섬들은 세계 최대의 페이퍼컴퍼니·조세회피처 밀집 구역으로, 작중 범죄 수익 세탁과 해안경비대(USCG) 단속전의 배경이 됩니다.'
+      ],
+      gameLink: 'Ch.5 [도기 백] 크루즈선 잠입 · [새비지 글로리 작전] 항만·화물선 전투'
     }
   ],
   slang: [
@@ -306,7 +359,13 @@ window.GTA6_DATA.culture = {
     { term: 'No Cap / Cap', origin: '미국 Z세대/남부 힙합', meaning: 'Cap = 거짓말·허세 / No Cap = “진짜임, 거짓말 아님(For real)”. 스냅매틱 댓글 단골.' },
     { term: 'Clout / Clout Chaser', origin: 'SNS 문화 슬랭', meaning: '온라인 관심·조회수·인기(관종). 오션 비치 인플루언서와 스냅매틱 기행 영상 풍자의 핵심 키워드.' },
     { term: 'Snowbirds (스노버드)', origin: '플로리다/남부 생활어', meaning: '겨울마다 뉴욕·뉴저지·캐나다의 추위를 피해 플로리다로 내려와 지내는 은퇴자·부유층. 플로리다 현지인들의 애증(돈은 쓰지만 운전이 느리고 집값을 올림) 대상!' },
-    { term: 'Buck (벅)', origin: '미국 화폐 슬랭', meaning: '1달러(개척시대 사슴 가죽 Buckskin 거래에서 유래). 인게임 금융 앱 [BuckMe]의 어원.' }
+    { term: 'Buck (벅)', origin: '미국 화폐 슬랭', meaning: '1달러(개척시대 사슴 가죽 Buckskin 거래에서 유래). 인게임 금융 앱 [BuckMe]의 어원.' },
+    { term: 'Hit a Lick / Lick', origin: '남부 힙합·범죄 은어', meaning: '단숨에 큰돈을 챙기는 강도·털이 한탕을 성공시키다. Ch.2~4 상점·은행 털이 대사에 빈출.' },
+    { term: 'Slide / Sliding', origin: '현대 미국 스트리트 슬랭', meaning: '라이벌 구역에 보복하러 쳐들어가거나(습격), 은밀히 누군가의 집/DM으로 찾아가다.' },
+    { term: 'Crash Out (크래시 아웃)', origin: '2020년대 미국 남부/SNS 슬랭', meaning: '뒷감당(감옥·사망) 생각 안 하고 분노 조절 실패해 무모한 중범죄·난동을 저지르다. 범죄 프로파일 [Psycho] 상태 그 자체!' },
+    { term: 'Motion (모션)', origin: '남부/마이애미 최신 슬랭', meaning: '“돈과 사업, 인맥이 잘 굴러가는 능력(He got motion)”. 바이스 시티 브로커들이 자주 쓰는 표현.' },
+    { term: 'Bando (반도)', origin: '애틀랜타·남부 슬랭', meaning: '버려진 폐가(Abandoned House)를 개조한 마약 제조소·은신처.' },
+    { term: 'Cafecito (카페시토)', origin: '쿠바계 마이애미 일상어', meaning: '진하고 달콤한 쿠바식 에스프레소. 마이애미에서 “커피 한잔하며 얘기하자”의 대명사.' }
   ],
   brands: [
     { game: 'Chacey’s (체이시스)', real: 'Arby’s (아비스)', desc: '로스트비프 고기 산더미 “We Have The Meats” 광고를 “프레리 샌드위치 박스 + 라쏘 감자튀김”으로 과장 풍자.' },
@@ -320,6 +379,10 @@ window.GTA6_DATA.culture = {
     { game: 'FizzAzz / eCola / Sprunk', real: 'Fanta / Coca-Cola / Sprite', desc: 'GTA 전통 음료 패러디에 신규 탄산음료 피즈애즈가 가세.' },
     { game: 'Burger Shot / Cluckin’ Bell', real: 'Burger King / KFC · Taco Bell', desc: '버거킹 본사가 실제로 마이애미에 있다는 점을 감안하면 본고장 귀환 패러디!' },
     { game: 'Ammu-Nation (아뮤네이션)', real: '미국 대형 총기 리테일 체인', desc: '플로리다의 무허가 은닉휴대·Stand Your Ground 문화를 노골적으로 풍자하는 총기 마트.' },
-    { game: 'Ajax Gym (아약스 짐)', real: '사우스 비치 머슬 비치 / 고급 하드코어 짐', desc: '스테로이드·보디빌딩·인플루언서 촬영이 뒤섞인 마이애미 피트니스 신의 풍자(Ch.4 [득근]).' }
+    { game: 'Ajax Gym (아약스 짐)', real: '사우스 비치 머슬 비치 / 고급 하드코어 짐', desc: '스테로이드·보디빌딩·인플루언서 촬영이 뒤섞인 마이애미 피트니스 신의 풍자(Ch.4 [득근]).' },
+    { game: 'Pay ’n’ Spray', real: '미국 로컬 바디샵 & 불법 번호판/VIN 세탁소', desc: '시리즈 전통 도색샵의 귀환! Ch.3부터 경찰 BOLO 수배 세탁 및 순정 추적기 달린 슈퍼카를 내 차로 등록해 주는 핵심 시설.' },
+    { game: 'VYB Club', real: 'LIV (퐁텐블로 마이애미 비치)', desc: '사우스 비치 최고급 호텔 내 메가 나이트클럽 LIV의 패러디. Ch.4 [헤드라이너] 공연 무대.' },
+    { game: 'Truffade / Progen', real: 'Bugatti / McLaren', desc: '오션 드라이브 해변 도로에서 흔히 볼 수 있는 마이애미 슈퍼카 렌트·과시 문화의 상징적 제조사.' },
+    { game: 'Rodgers Ranch & Shooting Range', real: '미국 남부 사설 야외 사격장·목장', desc: '$5 면책 동의서(Waiver)만 쓰면 중화기를 쏠 수 있는 남부 사격장 문화 고증. 인게임 포커스(Focus) 스탯 최속 파밍지!' }
   ]
 };

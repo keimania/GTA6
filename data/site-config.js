@@ -3,7 +3,7 @@ window.GTA6_DATA = window.GTA6_DATA || {};
 window.GTA6_DATA.siteConfig = {
   title: 'GTA 6 (PS5 한국어판) 해피엔딩 핵심 공략',
   subtitle: 'Leonida Happy-Ending Tactical Guide',
-  version: 'v2.1',
+  version: 'v3.0',
   lastUpdated: '2026-12-06',
   repoUrl: 'https://github.com/keimania/GTA6',
   liveUrl: 'https://keimania.github.io/GTA6/',
@@ -84,7 +84,26 @@ window.GTA6_DATA.siteConfig = {
       detail: '타이머 기다리지 말고 즉시 멘데스를 사살해 다리 루트로 진입 후, 다리에서 [헤엄쳐 탈출] 선택'
     }
   ],
+  missableTimeline: [
+    { id: 'ms-1', when: 'Ch.1 상시 (키 렌토)', item: '셜리의 럼주 서브 이벤트 완료', benefit: '영구 포커스(Focus) 최대치 상승 (Ch.1 마감 후 소멸)' },
+    { id: 'ms-2', when: 'Ch.1 [사라진 도니]', item: '빨간 차량 트렁크 [도니의 H&L .38 리볼버]', benefit: '스토리 한정 황금 리볼버 영구 해금' },
+    { id: 'ms-3', when: 'Ch.1 [관광 사기] 직전', item: '주머니 현금 → 벅미 [가족 저축] 이체 & 수동 저장', benefit: '챕터 전환 시 지갑 현금 증발 피해 방지' },
+    { id: 'ms-4', when: 'Ch.2 시작 직후', item: '[구급차 추격자] 최우선 클리어 & 야간 UFO 이벤트', benefit: '경찰 히트 패널티 방지 + 3대 스탯 영구 상승' },
+    { id: 'ms-5', when: 'Ch.3 [보안 전문가] & [미싱 링크]', item: '북동쪽 침실 시계 & 사진 촬영실 [몬티의 1922 피스톨]', benefit: '놓치기 쉬운 귀중품 및 한정 피스톨 확보' },
+    { id: 'ms-6', when: 'Ch.3 [카르텔 습격]', item: '은행 로비 경비원 포커스 손 사격(비살상 무장해제)', benefit: '동료 니콜 생존 + 프로페셔널 성향 유지' },
+    { id: 'ms-7', when: 'Ch.4 [VCIA 테이크다운] & [석양] 전', item: '활주로 [프란시스코의 LMG-6] 회수 & 수동 저장', benefit: '한정 중화기 영구 해금 + 계좌 동결 대비' },
+    { id: 'ms-8', when: 'Ch.5 [에이브 수수료 송금] 직전', item: '별도 슬롯 수동 저장 + 3대 조건(4/4·프로파일·$200만) 점검', benefit: '진엔딩 확정 및 전체 7대 멀티 엔딩 회수용 분기 세이브' }
+  ],
   updateLogs: [
+    {
+      date: '2026-12-06',
+      version: 'v3.0',
+      notes: [
+        '대문(index.html) 종합 허브 업그레이드: 전 페이지 통합 검색기, Ch.1~5 진행률 로드맵 카드, 회차 한정 영구 소실(Missables) 8대 타임라인 체크리스트 신설',
+        '엔딩 페이지 전면 확충: 범죄 프로파일 5단계 복구(세탁)법, 멘데스 타이머 함정 해설, 7대 엔딩 비교 매트릭스, 엔딩 후 프리롬 & [A Long Road] 100% 달성 35개 조건 완벽 정리',
+        '팁 & 문화 추가 보강: 6성 경찰 BOLO 증거 시스템·Pay ’n’ Spray 슈퍼카 등록·스탯 육성 & 히든 영구 버프 3종(셜리 럼주·UFO·지옥의 고리), 문화 아티클 24편·슬랭 20선·브랜드 16선으로 확대'
+      ]
+    },
     {
       date: '2026-12-06',
       version: 'v2.1',
