@@ -609,77 +609,250 @@
     const tips = window.GTA6_DATA?.tips;
     if (!tips) return;
 
-    const ps5Host = document.getElementById('ps5-controls-grid');
-    if (ps5Host) {
-      ps5Host.innerHTML = tips.ps5Controls
+    const introEl = document.getElementById('tips-intro-note');
+    if (introEl) introEl.textContent = tips.introNote || '';
+
+    const chipsHost = document.getElementById('tips-category-chips');
+    let activeCat = 'all';
+    let query = '';
+
+    if (chipsHost && Array.isArray(tips.categories)) {
+      chipsHost.innerHTML = tips.categories
         .map(
-          (item) => `
-          <article class="card">
-            <div class="tag-row"><span class="tag tag-side">${escapeHtml(item.badge)}</span></div>
-            <h3>${escapeHtml(item.title)}</h3>
-            <ul class="bullet-list">${item.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join('')}</ul>
-          </article>`
+          (c, i) =>
+            `<button type="button" class="chip-btn" data-tips-cat="${escapeHtml(c.id)}" aria-pressed="${i === 0 ? 'true' : 'false'}">${escapeHtml(c.label)}</button>`
         )
         .join('');
+
+      chipsHost.querySelectorAll('[data-tips-cat]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCat = btn.dataset.tipsCat;
+          chipsHost.querySelectorAll('[data-tips-cat]').forEach((b) => {
+            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+          });
+          renderFiltered();
+        });
+      });
     }
 
-    const sysHost = document.getElementById('system-rules-grid');
-    if (sysHost) {
-      sysHost.innerHTML = tips.systemRules
-        .map((r) => {
-          const cls = r.level === 'critical' ? 'callout-danger' : r.level === 'warn' ? 'callout-warn' : 'card';
-          return `
-            <article class="${cls === 'card' ? 'card' : 'card'}">
+    const matchText = (parts) => !query || parts.join(' ').toLowerCase().includes(query);
+
+    function renderFiltered() {
+      // Section visibility by category chip
+      document.querySelectorAll('[data-tip-section]').forEach((sec) => {
+        const key = sec.dataset.tipSection;
+        sec.hidden = activeCat !== 'all' && activeCat !== key;
+      });
+
+      // 1. Money methods & rules
+      const moneyHost = document.getElementById('money-methods-grid');
+      if (moneyHost) {
+        const items = (tips.moneyMethods || []).filter((m) =>
+          matchText([m.phase, m.title, m.payout, m.efficiency, ...(m.bullets || [])])
+        );
+        moneyHost.innerHTML = items.length
+          ? items
+              .map(
+                (m) => `
+                <article class="card">
+                  <div class="tag-row">
+                    <span class="tag tag-main">${escapeHtml(m.phase)}</span>
+                    <span class="tag tag-happy">${escapeHtml(m.payout)}</span>
+                    <span class="tag tag-neutral">효율: ${escapeHtml(m.efficiency)}</span>
+                  </div>
+                  <h3>${escapeHtml(m.title)}</h3>
+                  <ul class="bullet-list">${(m.bullets || []).map((b) => `<li>${escapeHtml(b)}</li>`).join('')}</ul>
+                </article>`
+              )
+              .join('')
+          : '<div class="card"><p>검색어에 맞는 돈벌이 항목이 없습니다.</p></div>';
+      }
+
+      const moneyRulesHost = document.getElementById('money-rules-grid');
+      if (moneyRulesHost) {
+        const items = (tips.moneyRules || []).filter((r) => matchText([r.title, ...(r.bullets || [])]));
+        moneyRulesHost.innerHTML = items
+          .map(
+            (r) => `
+            <article class="card">
+              <div class="tag-row"><span class="tag ${r.level === 'critical' ? 'tag-bad' : 'tag-warn'}">${r.level === 'critical' ? '🚨 자금 보호 필수' : '⚠️ 주의사항'}</span></div>
               <h3>${escapeHtml(r.title)}</h3>
-              <ul class="bullet-list">${r.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join('')}</ul>
-            </article>`;
-        })
-        .join('');
+              <ul class="bullet-list">${(r.bullets || []).map((b) => `<li>${escapeHtml(b)}</li>`).join('')}</ul>
+            </article>`
+          )
+          .join('');
+      }
+
+      // 2. Weapons system & recommended
+      const wpSysHost = document.getElementById('weapon-system-grid');
+      if (wpSysHost) {
+        const items = (tips.weaponSystem || []).filter((w) => matchText([w.badge, w.title, ...(w.bullets || [])]));
+        wpSysHost.innerHTML = items
+          .map(
+            (w) => `
+            <article class="card">
+              <div class="tag-row"><span class="tag tag-side">${escapeHtml(w.badge)}</span></div>
+              <h3>${escapeHtml(w.title)}</h3>
+              <ul class="bullet-list">${(w.bullets || []).map((b) => `<li>${escapeHtml(b)}</li>`).join('')}</ul>
+            </article>`
+          )
+          .join('');
+      }
+
+      const recWpHost = document.getElementById('recommended-weapons-grid');
+      if (recWpHost) {
+        const items = (tips.recommendedWeapons || []).filter((w) =>
+          matchText([w.name, w.tier, w.where, w.usage])
+        );
+        recWpHost.innerHTML = items.length
+          ? items
+              .map(
+                (w) => `
+                <article class="card">
+                  <div class="tag-row"><span class="tag tag-warn">⭐ ${escapeHtml(w.tier)}</span></div>
+                  <h3>${escapeHtml(w.name)}</h3>
+                  <p><strong>📍 획득처:</strong> ${escapeHtml(w.where)}</p>
+                  <div class="callout callout-happy">💡 활용법: ${escapeHtml(w.usage)}</div>
+                </article>`
+              )
+              .join('')
+          : '<div class="card"><p>검색어에 맞는 추천 무기가 없습니다.</p></div>';
+      }
+
+      // 3. Stealth & Non-lethal
+      const stealthHost = document.getElementById('stealth-tips-grid');
+      if (stealthHost) {
+        const items = (tips.stealthAndNonLethal || []).filter((s) =>
+          matchText([s.badge, s.title, ...(s.bullets || [])])
+        );
+        stealthHost.innerHTML = items.length
+          ? items
+              .map(
+                (s) => `
+                <article class="card">
+                  <div class="tag-row"><span class="tag ${s.badge.includes('❤️') ? 'tag-happy' : 'tag-main'}">${escapeHtml(s.badge)}</span></div>
+                  <h3>${escapeHtml(s.title)}</h3>
+                  <ul class="bullet-list">${(s.bullets || []).map((b) => `<li>${escapeHtml(b)}</li>`).join('')}</ul>
+                </article>`
+              )
+              .join('')
+          : '<div class="card"><p>검색어에 맞는 잠입·비살상 팁이 없습니다.</p></div>';
+      }
+
+      // 4. PS5 controls & system rules
+      const ps5Host = document.getElementById('ps5-controls-grid');
+      if (ps5Host) {
+        const items = (tips.ps5Controls || []).filter((item) =>
+          matchText([item.badge, item.title, ...(item.bullets || [])])
+        );
+        ps5Host.innerHTML = items
+          .map(
+            (item) => `
+            <article class="card">
+              <div class="tag-row"><span class="tag tag-side">${escapeHtml(item.badge)}</span></div>
+              <h3>${escapeHtml(item.title)}</h3>
+              <ul class="bullet-list">${(item.bullets || []).map((b) => `<li>${escapeHtml(b)}</li>`).join('')}</ul>
+            </article>`
+          )
+          .join('');
+      }
+
+      const sysHost = document.getElementById('system-rules-grid');
+      if (sysHost) {
+        const items = (tips.systemRules || []).filter((r) => matchText([r.title, ...(r.bullets || [])]));
+        sysHost.innerHTML = items
+          .map(
+            (r) => `
+            <article class="card">
+              <h3>${escapeHtml(r.title)}</h3>
+              <ul class="bullet-list">${(r.bullets || []).map((b) => `<li>${escapeHtml(b)}</li>`).join('')}</ul>
+            </article>`
+          )
+          .join('');
+      }
+
+      // 5. Safe codes, missable weapons, chapter tips
+      const safeBody = document.getElementById('safe-codes-tbody');
+      if (safeBody) {
+        const items = (tips.safeCodes || []).filter((s) =>
+          matchText([s.location, s.region, s.code, s.note])
+        );
+        safeBody.innerHTML = items.length
+          ? items
+              .map(
+                (s) => `
+                <tr>
+                  <td><strong>${escapeHtml(s.location)}</strong></td>
+                  <td>${escapeHtml(s.region)}</td>
+                  <td><span class="code-pill">${escapeHtml(s.code)}</span></td>
+                  <td>${escapeHtml(s.note)}</td>
+                </tr>`
+              )
+              .join('')
+          : '<tr><td colspan="4">검색어에 해당하는 금고 정보가 없습니다.</td></tr>';
+      }
+
+      const weaponsHost = document.getElementById('missable-weapons-grid');
+      if (weaponsHost) {
+        const items = (tips.missableWeapons || []).filter((w) =>
+          matchText([w.name, w.when, w.where, w.tip])
+        );
+        weaponsHost.innerHTML = items
+          .map(
+            (w) => `
+            <article class="card">
+              <div class="tag-row"><span class="tag tag-warn">⚠️ 놓치기 쉬운 한정 무기</span></div>
+              <h3>${escapeHtml(w.name)}</h3>
+              <p><strong>시기:</strong> ${escapeHtml(w.when)}</p>
+              <p><strong>위치:</strong> ${escapeHtml(w.where)}</p>
+              <p style="color:var(--text-muted)">${escapeHtml(w.tip)}</p>
+            </article>`
+          )
+          .join('');
+      }
+
+      const chTipsHost = document.getElementById('chapter-tips-grid');
+      if (chTipsHost) {
+        const items = (tips.chapterTips || []).filter((ct) => matchText([ct.chapter, ...(ct.bullets || [])]));
+        chTipsHost.innerHTML = items
+          .map(
+            (ct) => `
+            <article class="card">
+              <h3>${escapeHtml(ct.chapter)}</h3>
+              <ul class="bullet-list">${(ct.bullets || []).map((b) => `<li>${escapeHtml(b)}</li>`).join('')}</ul>
+            </article>`
+          )
+          .join('');
+      }
     }
 
-    const chTipsHost = document.getElementById('chapter-tips-grid');
-    if (chTipsHost) {
-      chTipsHost.innerHTML = tips.chapterTips
-        .map(
-          (ct) => `
-          <article class="card">
-            <h3>${escapeHtml(ct.chapter)}</h3>
-            <ul class="bullet-list">${ct.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join('')}</ul>
-          </article>`
-        )
-        .join('');
+    const searchInput = document.getElementById('tips-search-input');
+    const searchForm = document.getElementById('tips-search-form');
+    if (searchInput) {
+      searchInput.addEventListener('input', () => {
+        query = searchInput.value.trim().toLowerCase();
+        renderFiltered();
+      });
+      searchInput.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          if (event.isComposing || event.keyCode === 229) return;
+          query = searchInput.value.trim().toLowerCase();
+          renderFiltered();
+        }
+      });
+    }
+    if (searchForm) {
+      searchForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (searchInput) {
+          query = searchInput.value.trim().toLowerCase();
+          renderFiltered();
+        }
+      });
     }
 
-    const safeBody = document.getElementById('safe-codes-tbody');
-    if (safeBody) {
-      safeBody.innerHTML = tips.safeCodes
-        .map(
-          (s) => `
-          <tr>
-            <td><strong>${escapeHtml(s.location)}</strong></td>
-            <td>${escapeHtml(s.region)}</td>
-            <td><span class="code-pill">${escapeHtml(s.code)}</span></td>
-            <td>${escapeHtml(s.note)}</td>
-          </tr>`
-        )
-        .join('');
-    }
-
-    const weaponsHost = document.getElementById('missable-weapons-grid');
-    if (weaponsHost) {
-      weaponsHost.innerHTML = tips.missableWeapons
-        .map(
-          (w) => `
-          <article class="card">
-            <div class="tag-row"><span class="tag tag-warn">⚠️ 놓치기 쉬운 한정 무기</span></div>
-            <h3>${escapeHtml(w.name)}</h3>
-            <p><strong>시기:</strong> ${escapeHtml(w.when)}</p>
-            <p><strong>위치:</strong> ${escapeHtml(w.where)}</p>
-            <p style="color:var(--text-muted)">${escapeHtml(w.tip)}</p>
-          </article>`
-        )
-        .join('');
-    }
+    renderFiltered();
   }
 
   // ==================== PAGE: CULTURE ====================

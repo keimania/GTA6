@@ -3,7 +3,7 @@ window.GTA6_DATA = window.GTA6_DATA || {};
 window.GTA6_DATA.siteConfig = {
   title: 'GTA 6 (PS5 한국어판) 해피엔딩 핵심 공략',
   subtitle: 'Leonida Happy-Ending Tactical Guide',
-  version: 'v2.0',
+  version: 'v2.1',
   lastUpdated: '2026-12-06',
   repoUrl: 'https://github.com/keimania/GTA6',
   liveUrl: 'https://keimania.github.io/GTA6/',
@@ -85,6 +85,13 @@ window.GTA6_DATA.siteConfig = {
     }
   ],
   updateLogs: [
+    {
+      date: '2026-12-06',
+      version: 'v2.1',
+      notes: [
+        '무스포 팁 페이지 대폭 보강: ① $200만 가족 저축 최단 돈벌이 로드맵(극초반 창고 $2만 → 보석·슈퍼카 → Ch.4 대형 은행 금고 5분 $6.5만~$20.5만 파밍) ② 무기 3등급(파랑/흰색/황금)·트렁크 시스템 및 무료 0티어 유니크 무기 6종 획득처 ③ PS5 비살상 기절(○→R2→□)·포커스 노란색 손 무장해제·케이블타이·L2 하프풀 고급 조작법 추가'
+      ]
+    },
     {
       date: '2026-12-06',
       version: 'v2.0',
