@@ -3,7 +3,7 @@
 이 프로젝트는 별도의 빌드 도구 없이 순수 HTML/CSS/Vanilla JS로 동작하며, **콘텐츠(`data/*.js`)와 화면 UI(`*.html`, `css/`, `js/`)가 완전히 분리**되어 있어 GitHub Pages에서 즉시 수정·배포할 수 있습니다.
 
 ## 1. 새로운 공략/팁 추가하는 방법
-1. **메인·사이드 미션 수정/보강**: `data/missions.js`에서 해당 챕터 또는 `id`를 찾아 `summaryBullets`, `happyEndingNote`, `missableNote`, `safeCode`, `reward`를 수정하세요.
+1. **메인·사이드 미션 수정/보강**: 챕터별 데이터 파일(`data/missions-ch1-2.js`, `data/missions-ch3.js`, `data/missions-ch4-5.js`)에서 해당 `id`를 찾아 `trigger`, `steps`, `stuckTips`, `summaryBullets`, `happyEndingNote`, `missableNote`, `safeCode`, `reward`를 수정하세요.
 2. **새 공략 이미지·지도 추가**:
    - 이미지 파일을 `assets/images/` 또는 `assets/maps/`에 넣은 뒤, `data/missions.js`의 `mapAsset` 필드에 `"./assets/maps/파일명.svg"`처럼 경로를 적으면 자동으로 공략 카드 안에 확대 가능한 썸네일이 표시됩니다.
 3. **무스포 팁·금고·한정 무기 추가**: `data/tips.js` 수정.

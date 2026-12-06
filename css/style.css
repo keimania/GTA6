@@ -641,6 +641,177 @@ details.guide-accordion[open] > summary::after {
   opacity: 0.72;
 }
 
+.mission-open-trigger {
+  background: none;
+  border: none;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  display: block;
+  width: 100%;
+}
+
+.mission-open-trigger:hover .mission-title-ko {
+  color: var(--accent-cyan);
+}
+
+.mission-footer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+  padding-top: 0.55rem;
+  border-top: 1px dashed var(--border-subtle);
+}
+
+.detail-open-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 40px;
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--accent-cyan);
+  background: var(--accent-cyan-bg);
+  color: var(--accent-cyan);
+  font-size: 0.85rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.detail-open-btn:hover {
+  filter: brightness(1.08);
+}
+
+/* Mission Detail Modal Content */
+dialog.mission-dialog {
+  width: min(96vw, 760px);
+}
+
+.detail-block {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.detail-block h2 {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--text-strong);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.step-list {
+  list-style: none;
+  counter-reset: step-counter;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 0;
+}
+
+.step-list li {
+  counter-increment: step-counter;
+  position: relative;
+  padding-left: 2.1rem;
+  font-size: 0.93rem;
+  line-height: 1.62;
+  color: var(--text-main);
+}
+
+.step-list li::before {
+  content: counter(step-counter);
+  position: absolute;
+  left: 0;
+  top: 0.1rem;
+  width: 1.55rem;
+  height: 1.55rem;
+  border-radius: 50%;
+  background: var(--accent-pink-bg);
+  border: 1px solid var(--accent-pink);
+  color: var(--accent-pink);
+  font-size: 0.78rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-nav-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+}
+
+/* Deep-Dive Culture Essay Cards */
+.essay-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.05rem;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.essay-card h3 {
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--text-strong);
+  line-height: 1.38;
+}
+
+.essay-subtitle {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--accent-cyan);
+}
+
+.essay-lead {
+  font-size: 0.93rem;
+  line-height: 1.68;
+  color: var(--text-main);
+  padding: 0.65rem 0.8rem;
+  border-left: 3px solid var(--accent-pink);
+  background: var(--bg-card);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.essay-points {
+  padding-left: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.essay-points li {
+  font-size: 0.91rem;
+  line-height: 1.65;
+  color: var(--text-main);
+}
+
+.essay-gamelink {
+  margin-top: 0.15rem;
+  padding-top: 0.55rem;
+  border-top: 1px dashed var(--border-subtle);
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: var(--accent-green);
+}
+
 .mission-top {
   display: flex;
   align-items: flex-start;

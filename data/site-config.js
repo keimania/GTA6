@@ -3,7 +3,7 @@ window.GTA6_DATA = window.GTA6_DATA || {};
 window.GTA6_DATA.siteConfig = {
   title: 'GTA 6 (PS5 한국어판) 해피엔딩 핵심 공략',
   subtitle: 'Leonida Happy-Ending Tactical Guide',
-  version: 'v1.0',
+  version: 'v2.0',
   lastUpdated: '2026-12-06',
   repoUrl: 'https://github.com/keimania/GTA6',
   liveUrl: 'https://keimania.github.io/GTA6/',
@@ -85,6 +85,15 @@ window.GTA6_DATA.siteConfig = {
     }
   ],
   updateLogs: [
+    {
+      date: '2026-12-06',
+      version: 'v2.0',
+      notes: [
+        '전 101개 미션(메인 94 + 추천 사이드 7) 클릭 시 열리는 [막힘 없는 단계별 상세 공략 모달] 신설 (시작 조건 · 단계별 조작 · 막힘 방지 팁 · 이전/다음 미션 바로 이동)',
+        '미국 문화 해설집 대폭 확충: 노스캐롤라이나(NC) vs 플로리다 비교 특집, Sunshine Law, 핀테크/IRS/FinCEN, 가석방·민간 전자발찌, 경찰 4중 관할, Homestead 부동산법, Donk vs Carolina Squat, 플로리다 슬랭 14선, 브랜드 12선 수록',
+        '향후 빠른 부분 업데이트를 위해 미션 데이터를 챕터별 모듈(missions-ch1-2.js / ch3.js / ch4-5.js)로 분리'
+      ]
+    },
     {
       date: '2026-12-06',
       version: 'v1.0',

@@ -339,7 +339,10 @@
           m.safeCode,
           m.reward,
           m.sideReason,
-          ...(m.summaryBullets || [])
+          m.trigger,
+          ...(m.summaryBullets || []),
+          ...(m.steps || []),
+          ...(m.stuckTips || [])
         ]
           .join(' ')
           .toLowerCase();
@@ -351,12 +354,13 @@
     function renderMissionCard(m) {
       const isDone = completedSet.has(m.id);
       const isSide = m.type === 'side';
+      const stepCount = (m.steps || []).length;
       return `
         <article id="${escapeHtml(m.id)}" class="mission-card ${isSide ? 'is-side' : 'is-main'} ${isDone ? 'is-done' : ''}">
           <div class="mission-top">
-            <label class="mission-check-wrap">
-              <input type="checkbox" data-mission-id="${escapeHtml(m.id)}" ${isDone ? 'checked' : ''}>
-              <div>
+            <div class="mission-check-wrap" style="flex:1">
+              <input type="checkbox" aria-label="${escapeHtml(m.koTitle)} 완료 체크" data-mission-id="${escapeHtml(m.id)}" ${isDone ? 'checked' : ''}>
+              <button type="button" class="mission-open-trigger" data-open-mission="${escapeHtml(m.id)}">
                 <div class="tag-row" style="margin-bottom:0.2rem">
                   <span class="tag ${isSide ? 'tag-side' : 'tag-main'}">${isSide ? '★ 추천 사이드' : '메인 미션'} ${escapeHtml(m.order)}</span>
                   <span class="tag tag-neutral">${escapeHtml(m.character)}</span>
@@ -364,8 +368,8 @@
                 </div>
                 <div class="mission-title-ko">${escapeHtml(m.koTitle)}</div>
                 <span class="mission-title-en">${escapeHtml(m.enTitle)}</span>
-              </div>
-            </label>
+              </button>
+            </div>
           </div>
           ${m.sideReason ? `<div class="callout callout-happy">👍 추천 이유: ${escapeHtml(m.sideReason)}</div>` : ''}
           <ul class="bullet-list">
@@ -375,15 +379,111 @@
           ${m.missableNote ? `<div class="callout callout-warn">${escapeHtml(m.missableNote)}</div>` : ''}
           ${m.safeCode ? `<div class="tag-row"><span class="tag tag-warn">🔑 금고 번호</span><span class="code-pill">${escapeHtml(m.safeCode)}</span></div>` : ''}
           ${m.reward ? `<div class="tag-row"><span class="tag tag-happy">🎁 보상: ${escapeHtml(m.reward)}</span></div>` : ''}
-          ${
-            m.mapAsset
-              ? `<button type="button" class="map-preview-btn" data-zoom-src="${escapeHtml(m.mapAsset)}" data-zoom-title="${escapeHtml(m.koTitle)} 전술 지도" data-zoom-caption="${escapeHtml(m.enTitle)}">
-                  <img src="${escapeHtml(m.mapAsset)}" alt="${escapeHtml(m.koTitle)} 공략 도해" width="960" height="520" loading="lazy">
-                  <span class="map-caption"><span>🗺️ 전술 공략 도해 크게 보기</span><span>확대 🔍</span></span>
-                </button>`
-              : ''
-          }
+          <div class="mission-footer-row">
+            <span style="font-size:0.8rem;color:var(--text-muted)">${stepCount ? `단계별 상세 공략 ${stepCount}스텝 · 막힘 방지 팁` : '상세 공략 보기'}</span>
+            <button type="button" class="detail-open-btn" data-open-mission="${escapeHtml(m.id)}">📖 상세 공략 보기</button>
+          </div>
         </article>`;
+    }
+
+    function openMissionModal(missionId) {
+      const dialog = document.getElementById('mission-dialog');
+      const titleEl = document.getElementById('mission-dialog-title');
+      const bodyEl = document.getElementById('mission-dialog-body');
+      if (!dialog || !bodyEl) return;
+
+      const idx = missions.findIndex((item) => item.id === missionId);
+      if (idx === -1) return;
+      const m = missions[idx];
+      const prevM = idx > 0 ? missions[idx - 1] : null;
+      const nextM = idx < missions.length - 1 ? missions[idx + 1] : null;
+      const isSide = m.type === 'side';
+      const isDone = completedSet.has(m.id);
+
+      if (titleEl) {
+        titleEl.textContent = `[${m.order}] ${m.koTitle}`;
+      }
+
+      bodyEl.innerHTML = `
+        <div class="tag-row" style="justify-content:space-between;align-items:center">
+          <div class="tag-row">
+            <span class="tag ${isSide ? 'tag-side' : 'tag-main'}">${isSide ? '★ 추천 사이드' : '메인 미션'}</span>
+            <span class="tag tag-neutral">조작: ${escapeHtml(m.character)}</span>
+            <span class="tag tag-neutral">지역: ${escapeHtml(m.region)}</span>
+          </div>
+          <button type="button" id="modal-toggle-done-btn" class="${isDone ? 'btn-primary' : 'btn-secondary'}" style="min-height:38px;padding:0.35rem 0.75rem;font-size:0.84rem">
+            ${isDone ? '✅ 완료됨 (해제)' : '⬜ 완료 체크'}
+          </button>
+        </div>
+        <p style="font-size:0.86rem;color:var(--text-muted);margin-top:-0.35rem">영문 원명: <strong>${escapeHtml(m.enTitle)}</strong></p>
+
+        ${m.trigger ? `<div class="detail-block"><h2>🎯 시작 조건 및 사전 준비</h2><p style="font-size:0.9rem">${escapeHtml(m.trigger)}</p></div>` : ''}
+        ${m.sideReason ? `<div class="callout callout-happy">👍 추천 이유: ${escapeHtml(m.sideReason)}</div>` : ''}
+        ${m.happyEndingNote ? `<div class="callout callout-happy">${escapeHtml(m.happyEndingNote)}</div>` : ''}
+        ${m.missableNote ? `<div class="callout callout-warn">${escapeHtml(m.missableNote)}</div>` : ''}
+        ${m.safeCode ? `<div class="tag-row"><span class="tag tag-warn">🔑 고정 금고 번호</span><span class="code-pill">${escapeHtml(m.safeCode)}</span></div>` : ''}
+        ${m.reward ? `<div class="tag-row"><span class="tag tag-happy">🎁 주요 보상: ${escapeHtml(m.reward)}</span></div>` : ''}
+
+        <div class="detail-block">
+          <h2>📋 막힘 없는 단계별 상세 공략</h2>
+          <ol class="step-list">
+            ${(m.steps && m.steps.length ? m.steps : m.summaryBullets || []).map((s) => `<li>${escapeHtml(s)}</li>`).join('')}
+          </ol>
+        </div>
+
+        ${
+          m.stuckTips && m.stuckTips.length
+            ? `<div class="detail-block">
+                <h2>💡 막힘 방지 &amp; PS5 전투·조작 팁</h2>
+                <ul class="bullet-list">${m.stuckTips.map((t) => `<li>${escapeHtml(t)}</li>`).join('')}</ul>
+              </div>`
+            : ''
+        }
+
+        ${
+          m.mapAsset
+            ? `<button type="button" class="map-preview-btn" data-zoom-src="${escapeHtml(m.mapAsset)}" data-zoom-title="${escapeHtml(m.koTitle)} 전술 지도" data-zoom-caption="${escapeHtml(m.enTitle)}">
+                <img src="${escapeHtml(m.mapAsset)}" alt="${escapeHtml(m.koTitle)} 전술 지도" width="960" height="520" loading="lazy">
+                <span class="map-caption"><span>🗺️ 전술 공략 도해 전체 화면 확대</span><span>확대 🔍</span></span>
+              </button>`
+            : ''
+        }
+
+        <div class="modal-nav-footer">
+          ${prevM ? `<button type="button" class="btn-secondary" data-jump-mission="${escapeHtml(prevM.id)}" style="font-size:0.84rem;min-height:40px">⬅️ 이전: ${escapeHtml(prevM.koTitle)}</button>` : '<span></span>'}
+          ${nextM ? `<button type="button" class="btn-primary" data-jump-mission="${escapeHtml(nextM.id)}" style="font-size:0.84rem;min-height:40px">다음: ${escapeHtml(nextM.koTitle)} ➡️</button>` : '<span></span>'}
+        </div>
+      `;
+
+      const toggleBtn = document.getElementById('modal-toggle-done-btn');
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+          if (completedSet.has(m.id)) {
+            completedSet.delete(m.id);
+          } else {
+            completedSet.add(m.id);
+            safeSave(STORAGE_KEYS.lastVisited, m.id);
+          }
+          safeSave(STORAGE_KEYS.missions, [...completedSet]);
+          const cardCb = host.querySelector(`input[data-mission-id="${CSS.escape(m.id)}"]`);
+          if (cardCb) {
+            cardCb.checked = completedSet.has(m.id);
+            cardCb.closest('.mission-card')?.classList.toggle('is-done', cardCb.checked);
+          }
+          updateProgressUI();
+          openMissionModal(m.id);
+        });
+      }
+
+      bodyEl.querySelectorAll('[data-jump-mission]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          openMissionModal(btn.dataset.jumpMission);
+          bodyEl.scrollTop = 0;
+        });
+      });
+
+      bindImagePreviewButtons(bodyEl);
+      if (!dialog.open) dialog.showModal();
     }
 
     function renderAllChapters() {
@@ -439,6 +539,10 @@
           cb.closest('.mission-card')?.classList.toggle('is-done', cb.checked);
           updateProgressUI();
         });
+      });
+
+      host.querySelectorAll('[data-open-mission]').forEach((btn) => {
+        btn.addEventListener('click', () => openMissionModal(btn.dataset.openMission));
       });
 
       bindImagePreviewButtons(host);
@@ -583,64 +687,138 @@
     const culture = window.GTA6_DATA?.culture;
     if (!culture) return;
 
-    const appsHost = document.getElementById('culture-apps-grid');
-    if (appsHost) {
-      appsHost.innerHTML = culture.apps
-        .map(
-          (a) => `
-          <article class="card">
-            <div class="tag-row">
-              <span class="tag tag-main">${escapeHtml(a.category)}</span>
-              <span class="tag tag-neutral">원본: ${escapeHtml(a.parodyOf)}</span>
-            </div>
-            <h3>${escapeHtml(a.koName)}</h3>
-            <p>${escapeHtml(a.desc)}</p>
-            <div class="callout callout-happy">🇰🇷 한국 유저 팁: ${escapeHtml(a.koreanTip)}</div>
-          </article>`
-        )
-        .join('');
-    }
+    const introEl = document.getElementById('culture-intro-note');
+    if (introEl) introEl.textContent = culture.introNote || '';
 
-    const mediaHost = document.getElementById('culture-media-grid');
-    if (mediaHost) {
-      mediaHost.innerHTML = culture.magazinesAndMedia
-        .map(
-          (m) => `
-          <article class="card">
-            <h3>${escapeHtml(m.title)}</h3>
-            <p>${escapeHtml(m.desc)}</p>
-          </article>`
-        )
-        .join('');
-    }
-
-    const regionsHost = document.getElementById('culture-regions-grid');
-    if (regionsHost) {
-      regionsHost.innerHTML = culture.regionsAndMemes
-        .map(
-          (r) => `
-          <article class="card">
-            <div class="tag-row"><span class="tag tag-side">실제 모델: ${escapeHtml(r.realModel)}</span></div>
-            <h3>${escapeHtml(r.koName)}</h3>
-            <p>${escapeHtml(r.memePoint)}</p>
-          </article>`
-        )
-        .join('');
-    }
-
+    const chipsHost = document.getElementById('culture-category-chips');
+    const articlesHost = document.getElementById('culture-articles-host');
+    const countNote = document.getElementById('culture-count-note');
+    const slangBody = document.getElementById('culture-slang-tbody');
     const brandBody = document.getElementById('culture-brands-tbody');
-    if (brandBody) {
-      brandBody.innerHTML = culture.brands
+
+    let activeCategory = 'all';
+    let query = '';
+
+    if (chipsHost && Array.isArray(culture.categories)) {
+      chipsHost.innerHTML = culture.categories
         .map(
-          (b) => `
-          <tr>
-            <td><strong>${escapeHtml(b.game)}</strong></td>
-            <td>${escapeHtml(b.real)}</td>
-            <td>${escapeHtml(b.desc)}</td>
-          </tr>`
+          (c, i) =>
+            `<button type="button" class="chip-btn" data-culture-cat="${escapeHtml(c.id)}" aria-pressed="${i === 0 ? 'true' : 'false'}">${escapeHtml(c.label)}</button>`
         )
         .join('');
+
+      chipsHost.querySelectorAll('[data-culture-cat]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.dataset.cultureCat;
+          chipsHost.querySelectorAll('[data-culture-cat]').forEach((b) => {
+            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+          });
+          renderFiltered();
+        });
+      });
     }
+
+    function renderFiltered() {
+      const articles = (culture.articles || []).filter((a) => {
+        if (activeCategory !== 'all' && a.category !== activeCategory) return false;
+        if (query) {
+          const text = [a.tag, a.title, a.subtitle, a.lead, a.gameLink, ...(a.points || [])].join(' ').toLowerCase();
+          if (!text.includes(query)) return false;
+        }
+        return true;
+      });
+
+      if (countNote) countNote.textContent = `총 ${articles.length}편의 심층 아티클 표시 중`;
+
+      if (articlesHost) {
+        articlesHost.innerHTML =
+          articles.length > 0
+            ? articles
+                .map(
+                  (a) => `
+                  <article class="essay-card" id="${escapeHtml(a.id)}">
+                    <div class="tag-row">
+                      <span class="tag ${a.category === 'nc-fl' ? 'tag-main' : a.category === 'law' ? 'tag-warn' : 'tag-side'}">${escapeHtml(a.tag)}</span>
+                    </div>
+                    <h3>${escapeHtml(a.title)}</h3>
+                    <div class="essay-subtitle">${escapeHtml(a.subtitle)}</div>
+                    <p class="essay-lead">${escapeHtml(a.lead)}</p>
+                    <ul class="essay-points">
+                      ${(a.points || []).map((pt) => `<li>${escapeHtml(pt)}</li>`).join('')}
+                    </ul>
+                    <div class="essay-gamelink">🎮 작중 연결 지점: ${escapeHtml(a.gameLink)}</div>
+                  </article>`
+                )
+                .join('')
+            : '<div class="card"><p>검색 조건에 일치하는 해설 아티클이 없습니다.</p></div>';
+      }
+
+      if (slangBody) {
+        const slangs = (culture.slang || []).filter((s) => {
+          if (!query) return true;
+          return [s.term, s.origin, s.meaning].join(' ').toLowerCase().includes(query);
+        });
+        slangBody.innerHTML = slangs.length
+          ? slangs
+              .map(
+                (s) => `
+                <tr>
+                  <td><strong>${escapeHtml(s.term)}</strong></td>
+                  <td><span class="tag tag-neutral">${escapeHtml(s.origin)}</span></td>
+                  <td>${escapeHtml(s.meaning)}</td>
+                </tr>`
+              )
+              .join('')
+          : '<tr><td colspan="3">검색어에 해당하는 슬랭이 없습니다.</td></tr>';
+      }
+
+      if (brandBody) {
+        const brands = (culture.brands || []).filter((b) => {
+          if (!query) return true;
+          return [b.game, b.real, b.desc].join(' ').toLowerCase().includes(query);
+        });
+        brandBody.innerHTML = brands.length
+          ? brands
+              .map(
+                (b) => `
+                <tr>
+                  <td><strong>${escapeHtml(b.game)}</strong></td>
+                  <td>${escapeHtml(b.real)}</td>
+                  <td>${escapeHtml(b.desc)}</td>
+                </tr>`
+              )
+              .join('')
+          : '<tr><td colspan="3">검색어에 해당하는 브랜드가 없습니다.</td></tr>';
+      }
+    }
+
+    const searchInput = document.getElementById('culture-search-input');
+    const searchForm = document.getElementById('culture-search-form');
+    if (searchInput) {
+      searchInput.addEventListener('input', () => {
+        query = searchInput.value.trim().toLowerCase();
+        renderFiltered();
+      });
+      searchInput.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          if (event.isComposing || event.keyCode === 229) return;
+          query = searchInput.value.trim().toLowerCase();
+          renderFiltered();
+        }
+      });
+    }
+    if (searchForm) {
+      searchForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (searchInput) {
+          query = searchInput.value.trim().toLowerCase();
+          renderFiltered();
+        }
+      });
+    }
+
+    renderFiltered();
   }
 
   // ==================== PAGE: ENDINGS ====================

@@ -10,7 +10,7 @@
       if (saved) document.querySelector('meta[name="color-scheme"]').content = saved;
     } catch {}
   </script>
-  <title>한국인을 위한 미국 문화·앱·패러디 해설 — GTA 6 공략</title>
+  <title>미국 · 플로리다 심층 문화·법제·패러디 해설집 — GTA 6 공략</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./assets/maps/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./css/style.css">
@@ -38,45 +38,60 @@
   <main>
     <section class="progress-panel" aria-labelledby="culture-hero-title">
       <div class="tag-row">
-        <span class="tag tag-side">미국 현실 문화 해설</span>
-        <span class="tag tag-main">게임 시스템 연계 가이드</span>
+        <span class="tag tag-side">미국·플로리다 심층 문화지리·법제 해설</span>
+        <span class="tag tag-main">NC(노스캐롤라이나) 비교 특집 수록</span>
+        <span class="tag tag-happy">슬랭 14선 · 브랜드 12선</span>
       </div>
-      <h1 id="culture-hero-title" class="hero-title">벅미 · 스냅매틱 · 잡지 · 플로리다 문화 해설집</h1>
-      <p style="font-size:0.9rem;color:var(--text-muted)">
-        미국 문화와 풍자를 모르면 놓치기 쉬운 스마트폰 앱, 잡지 스캔, 전자발찌 설정, 지역·브랜드 패러디를 한국 유저 눈높이로 정리했습니다.
-      </p>
+      <h1 id="culture-hero-title" class="hero-title">미국·레오니다(플로리다) 심층 문화 &amp; 패러디 백과</h1>
+      <p id="culture-intro-note" style="font-size:0.92rem;color:var(--text-muted)"></p>
     </section>
 
-    <section aria-labelledby="culture-apps-heading">
+    <search>
+      <form id="culture-search-form" class="filter-bar">
+        <div class="search-row">
+          <label for="culture-search-input" class="visually-hidden">미국 문화, 법제, 슬랭, 브랜드 검색</label>
+          <input
+            type="search"
+            id="culture-search-input"
+            class="search-input"
+            placeholder="키워드 검색 (예: Sunshine, NC, 벅미, 전자발찌, Donk, Jit, PODS, Homestead)"
+          >
+          <button type="submit" class="btn-secondary">검색</button>
+        </div>
+        <div id="culture-category-chips" class="chip-scroll" role="group" aria-label="문화 해설 카테고리 필터"></div>
+      </form>
+    </search>
+
+    <section aria-labelledby="culture-articles-heading">
       <div class="section-head">
-        <h2 id="culture-apps-heading">📱 인게임 스마트폰 앱 현실 모델 &amp; 활용법</h2>
+        <h2 id="culture-articles-heading">📚 테마별 심층 해설 아티클</h2>
+        <span id="culture-count-note" class="section-note"></span>
       </div>
-      <div class="grid-host">
-        <div id="culture-apps-grid" class="card-grid"></div>
-      </div>
+      <div id="culture-articles-host" style="display:flex;flex-direction:column;gap:0.95rem"></div>
     </section>
 
-    <section aria-labelledby="culture-media-heading">
+    <section aria-labelledby="culture-slang-heading">
       <div class="section-head">
-        <h2 id="culture-media-heading">📰 인게임 잡지 · 가석방 전자발찌 · 미국 사회 풍자</h2>
+        <h2 id="culture-slang-heading">🗣️ 작중 대사 · SNS · 라디오 필수 슬랭 &amp; 스팽글리시 14선</h2>
+        <span class="section-note">플로리다 로컬어(Jit)부터 쿠바계 마이애미 스팽글리시까지</span>
       </div>
-      <div class="grid-host">
-        <div id="culture-media-grid" class="card-grid three-col"></div>
-      </div>
-    </section>
-
-    <section aria-labelledby="culture-regions-heading">
-      <div class="section-head">
-        <h2 id="culture-regions-heading">🌴 레오니다 주 지역별 실제 미국 모델 &amp; 밈</h2>
-      </div>
-      <div class="grid-host">
-        <div id="culture-regions-grid" class="card-grid"></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">표현 (원문)</th>
+              <th scope="col">기원 / 권역</th>
+              <th scope="col">정확한 뉘앙스 &amp; 작중 맥락</th>
+            </tr>
+          </thead>
+          <tbody id="culture-slang-tbody"></tbody>
+        </table>
       </div>
     </section>
 
     <section aria-labelledby="culture-brands-heading">
       <div class="section-head">
-        <h2 id="culture-brands-heading">🍔 작중 패러디 브랜드 대조표</h2>
+        <h2 id="culture-brands-heading">🍔 작중 패러디 브랜드 · 체인점 완전 대조표 (12선)</h2>
       </div>
       <div class="table-wrap">
         <table>
@@ -84,7 +99,7 @@
             <tr>
               <th scope="col">게임 내 브랜드</th>
               <th scope="col">실제 미국 기업/상표</th>
-              <th scope="col">풍자 포인트</th>
+              <th scope="col">풍자 포인트 &amp; 지역 배경</th>
             </tr>
           </thead>
           <tbody id="culture-brands-tbody"></tbody>
@@ -94,8 +109,8 @@
   </main>
 
   <footer class="site-footer">
-    <span>GTA 6 미국 문화 · 패러디 해설 자료</span>
-    <a href="./walkthrough.html">메인 미션 공략 보러가기 →</a>
+    <span>GTA 6 미국·플로리다 심층 문화 해설집 (v2.0)</span>
+    <a href="./walkthrough.html">메인 미션 상세 공략 보러가기 →</a>
   </footer>
 
   <nav class="mobile-nav" aria-label="모바일 하단 메뉴">

@@ -44,7 +44,7 @@
       </div>
       <h1 id="wt-title" class="hero-title">Ch.1 ~ Ch.5 메인 미션 &amp; 엄선 사이드 공략</h1>
       <p style="font-size:0.9rem;color:var(--text-muted)">
-        한국어판 번역 명칭(영문 원문)을 함께 적었습니다. <strong>❤️ 해피엔딩 고정 선택</strong>과 <strong>⚠️ 한정 무기/수동 저장</strong>만 놓치지 않으면 다른 분기로 빠지지 않습니다.
+        각 미션의 <strong>제목이나 [📖 상세 공략 보기]</strong>를 누르면 시작 조건·번호별 상세 동선·막힘 방지 팁이 열립니다. <strong>❤️ 해피엔딩 고정 선택</strong>만 따라가면 진엔딩에 도달합니다.
       </p>
       <div>
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.35rem">
@@ -101,6 +101,16 @@
     </ul>
   </nav>
 
+  <dialog id="mission-dialog" class="app-dialog mission-dialog" closedby="any" aria-labelledby="mission-dialog-title">
+    <div class="dialog-header">
+      <h1 id="mission-dialog-title">미션 상세 공략</h1>
+      <form method="dialog">
+        <button type="submit" class="icon-btn" autofocus>닫기 ✕</button>
+      </form>
+    </div>
+    <div id="mission-dialog-body" class="dialog-body"></div>
+  </dialog>
+
   <dialog id="image-dialog" class="app-dialog" closedby="any" aria-labelledby="image-dialog-title">
     <div class="dialog-header">
       <h1 id="image-dialog-title">전술 지도 확대</h1>
@@ -146,6 +156,9 @@
   </dialog>
 
   <script src="./data/missions.js"></script>
+  <script src="./data/missions-ch1-2.js"></script>
+  <script src="./data/missions-ch3.js"></script>
+  <script src="./data/missions-ch4-5.js"></script>
   <script src="./js/app.js"></script>
 </body>
 </html>
