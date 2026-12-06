@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem('color-scheme');
+      if (saved) document.querySelector('meta[name="color-scheme"]').content = saved;
+    } catch {}
+  </script>
+  <title>멀티 엔딩 분기 &amp; 해피엔딩 조건 — GTA 6 공략</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/maps/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body data-page="endings">
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <a class="brand-link" href="./index.html">
+        <span class="brand-badge">GTA VI</span>
+        <span>해피엔딩 공략</span>
+      </a>
+      <nav class="desktop-nav" aria-label="주 메뉴">
+        <a href="./index.html">대문</a>
+        <a href="./walkthrough.html">메인·사이드 공략</a>
+        <a href="./tips.html">무스포 팁·금고</a>
+        <a href="./culture.html">미국 문화 해설</a>
+        <a href="./endings.html" aria-current="page">엔딩 분기</a>
+      </nav>
+      <div class="top-actions">
+        <button type="button" id="open-settings-btn" class="icon-btn">⚙️ 설정·백업</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="progress-panel" aria-labelledby="endings-hero-title">
+      <div class="tag-row">
+        <span class="tag tag-bad">⚠️ 후반부 스토리 스포일러 포함</span>
+        <span class="tag tag-happy">❤️ 진엔딩 &amp; 7대 분기 총정리</span>
+      </div>
+      <h1 id="endings-hero-title" class="hero-title">멀티 엔딩 분기 완벽 가이드</h1>
+      <p style="font-size:0.9rem;color:var(--text-muted)">
+        스포일러 없이 플레이 중에 해피엔딩만 보고 싶다면 <a href="./walkthrough.html">메인 공략</a>의 <strong>❤️ 표시</strong>만 그대로 따라가세요. 아래는 엔딩 분기 메커니즘과 다른 루트 조건 설명입니다.
+      </p>
+      <div class="callout callout-danger">
+        🚨 <strong>필수 수동 저장 타이밍:</strong> Ch.5 <strong>[정직한 에이브 / 수수료 송금 (Pay Abe’s Fee)]</strong> 직전! 이 지점을 지나 [보호 구금]에 들어가면 엔딩까지 직행하며 임무 다시하기가 불가능합니다.
+      </div>
+    </section>
+
+    <section aria-labelledby="happy-detail-heading">
+      <div class="section-head">
+        <h2 id="happy-detail-heading">❤️ 표준 해피엔딩 (진엔딩) 달성 공식</h2>
+      </div>
+      <div id="happy-ending-detail" class="card"></div>
+      <div style="margin-top:0.85rem">
+        <button
+          type="button"
+          class="map-preview-btn"
+          data-zoom-src="./assets/maps/ch5-happy-ending-route.svg"
+          data-zoom-title="Ch.5 해피엔딩 직진 분기 플로우차트"
+          data-zoom-caption="3대 누적 조건 점검 → 멘데스 사살 → 다리에서 헤엄쳐 탈출 → 출구"
+        >
+          <img src="./assets/maps/ch5-happy-ending-route.svg" alt="Ch.5 진엔딩 분기 플로우차트" width="960" height="540" loading="lazy">
+          <span class="map-caption"><span>🗺️ Ch.5 진엔딩 직진 분기 플로우차트 크게 보기</span><span>확대 🔍</span></span>
+        </button>
+      </div>
+    </section>
+
+    <section aria-labelledby="all-branches-heading">
+      <div class="section-head">
+        <h2 id="all-branches-heading">🔀 전체 멀티 엔딩 분기 비교 (스포일러 열람)</h2>
+        <span class="section-note">원할 때만 펼쳐서 확인하세요</span>
+      </div>
+      <details class="guide-accordion">
+        <summary>
+          <span>전체 7대 엔딩 루트 조건 &amp; 결말 펼쳐보기 (스포일러 주의)</span>
+          <span class="tag tag-bad">스포일러</span>
+        </summary>
+        <div class="accordion-body">
+          <div class="grid-host">
+            <div id="ending-branches-list" class="card-grid"></div>
+          </div>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>GTA 6 멀티 엔딩 분기 가이드</span>
+    <a href="./walkthrough.html">메인 미션 공략으로 돌아가기 →</a>
+  </footer>
+
+  <nav class="mobile-nav" aria-label="모바일 하단 메뉴">
+    <ul>
+      <li><a href="./index.html"><span class="nav-ico" aria-hidden="true">🏠</span><span>대문</span></a></li>
+      <li><a href="./walkthrough.html"><span class="nav-ico" aria-hidden="true">🎯</span><span>공략</span></a></li>
+      <li><a href="./tips.html"><span class="nav-ico" aria-hidden="true">🔑</span><span>팁·금고</span></a></li>
+      <li><a href="./culture.html"><span class="nav-ico" aria-hidden="true">🇺🇸</span><span>문화해설</span></a></li>
+      <li><a href="./endings.html" aria-current="page"><span class="nav-ico" aria-hidden="true">🏁</span><span>엔딩</span></a></li>
+    </ul>
+  </nav>
+
+  <dialog id="image-dialog" class="app-dialog" closedby="any" aria-labelledby="image-dialog-title">
+    <div class="dialog-header">
+      <h1 id="image-dialog-title">분기 플로우차트 확대</h1>
+      <form method="dialog">
+        <button type="submit" class="icon-btn" autofocus>닫기 ✕</button>
+      </form>
+    </div>
+    <div class="dialog-body">
+      <img id="image-dialog-img" src="./assets/maps/ch5-happy-ending-route.svg" alt="확대 플로우차트" width="960" height="540">
+      <p id="image-dialog-caption" style="font-size:0.88rem;color:var(--text-muted)"></p>
+    </div>
+  </dialog>
+
+  <dialog id="settings-dialog" class="app-dialog" closedby="any" aria-labelledby="settings-dialog-title">
+    <div class="dialog-header">
+      <h1 id="settings-dialog-title">⚙️ 화면 테마 &amp; 진행도 백업</h1>
+      <form method="dialog">
+        <button type="submit" class="icon-btn" autofocus>닫기 ✕</button>
+      </form>
+    </div>
+    <div class="dialog-body">
+      <div>
+        <h2 style="font-size:0.95rem;margin-bottom:0.45rem">화면 테마 설정</h2>
+        <div class="theme-options">
+          <button type="button" class="theme-btn" data-theme-choice="system" aria-pressed="true">시스템 설정</button>
+          <button type="button" class="theme-btn" data-theme-choice="dark" aria-pressed="false">다크 모드</button>
+          <button type="button" class="theme-btn" data-theme-choice="light" aria-pressed="false">라이트 모드</button>
+        </div>
+      </div>
+      <div style="border-top:1px solid var(--border-subtle);padding-top:0.85rem">
+        <h2 style="font-size:0.95rem;margin-bottom:0.45rem">진행도 백업·복원</h2>
+        <div class="cta-row">
+          <button type="button" id="export-progress-btn" class="btn-secondary">📤 백업 다운로드</button>
+          <label class="btn-secondary" style="cursor:pointer">
+            📥 백업 불러오기
+            <input type="file" id="import-progress-input" accept="application/json" class="visually-hidden">
+          </label>
+          <button type="button" id="reset-progress-btn" class="icon-btn" style="color:var(--accent-red)">초기화</button>
+        </div>
+        <p id="import-status" style="font-size:0.84rem;color:var(--accent-green);margin-top:0.4rem"></p>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="./data/endings.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

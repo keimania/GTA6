@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem('color-scheme');
+      if (saved) document.querySelector('meta[name="color-scheme"]').content = saved;
+    } catch {}
+  </script>
+  <title>메인 · 추천 사이드 공략 — GTA 6 해피엔딩</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/maps/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body data-page="walkthrough">
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <a class="brand-link" href="./index.html">
+        <span class="brand-badge">GTA VI</span>
+        <span>해피엔딩 공략</span>
+      </a>
+      <nav class="desktop-nav" aria-label="주 메뉴">
+        <a href="./index.html">대문</a>
+        <a href="./walkthrough.html" aria-current="page">메인·사이드 공략</a>
+        <a href="./tips.html">무스포 팁·금고</a>
+        <a href="./culture.html">미국 문화 해설</a>
+        <a href="./endings.html">엔딩 분기</a>
+      </nav>
+      <div class="top-actions">
+        <button type="button" id="open-settings-btn" class="icon-btn">⚙️ 설정·백업</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="progress-panel" aria-labelledby="wt-title">
+      <div class="tag-row">
+        <span class="tag tag-main">핑크 테두리 = 메인 미션</span>
+        <span class="tag tag-side">시안 테두리 = S급 추천 사이드</span>
+        <span class="tag tag-happy">❤️ 표시만 따라가면 해피엔딩</span>
+      </div>
+      <h1 id="wt-title" class="hero-title">Ch.1 ~ Ch.5 메인 미션 &amp; 엄선 사이드 공략</h1>
+      <p style="font-size:0.9rem;color:var(--text-muted)">
+        한국어판 번역 명칭(영문 원문)을 함께 적었습니다. <strong>❤️ 해피엔딩 고정 선택</strong>과 <strong>⚠️ 한정 무기/수동 저장</strong>만 놓치지 않으면 다른 분기로 빠지지 않습니다.
+      </p>
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.35rem">
+          <strong id="walkthrough-progress-text">메인 0/94 완료 (0%)</strong>
+          <button type="button" id="toggle-all-chapters-btn" class="icon-btn" aria-expanded="false">모든 챕터 펼치기</button>
+        </div>
+        <div class="progress-bar-wrap" aria-hidden="true">
+          <div id="walkthrough-progress-bar" class="progress-bar-fill"></div>
+        </div>
+      </div>
+    </section>
+
+    <search>
+      <form id="mission-search-form" class="filter-bar">
+        <div class="search-row">
+          <label for="mission-search-input" class="visually-hidden">미션, 무기, 금고, 지역 검색</label>
+          <input
+            type="search"
+            id="mission-search-input"
+            class="search-input"
+            placeholder="미션명, 영문명, 한정무기, 금고번호 검색 (예: 아놀드, VCIA, 0300)"
+          >
+          <button type="submit" class="btn-secondary">검색</button>
+        </div>
+        <div class="chip-scroll" role="group" aria-label="미션 유형 필터">
+          <button type="button" class="chip-btn" data-mission-filter="all" aria-pressed="true">전체 보기</button>
+          <button type="button" class="chip-btn" data-mission-filter="main" aria-pressed="false">메인 미션만</button>
+          <button type="button" class="chip-btn" data-mission-filter="side" aria-pressed="false">★ 추천 사이드만</button>
+          <button type="button" class="chip-btn" data-mission-filter="happy" aria-pressed="false">❤️ 해피엔딩 분기</button>
+          <button type="button" class="chip-btn" data-mission-filter="missable" aria-pressed="false">⚠️ 한정무기·금고·저장</button>
+          <button type="button" class="chip-btn" data-mission-filter="todo" aria-pressed="false">미완료만</button>
+        </div>
+      </form>
+    </search>
+
+    <section aria-labelledby="chapters-list-heading">
+      <h2 id="chapters-list-heading" class="visually-hidden">챕터별 공략 목록</h2>
+      <div id="walkthrough-chapters-host" style="display:flex;flex-direction:column;gap:0.9rem"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>GTA 6 메인·사이드 통합 공략 차트</span>
+    <a href="./endings.html">멀티 엔딩 전체 비교 보기 →</a>
+  </footer>
+
+  <nav class="mobile-nav" aria-label="모바일 하단 메뉴">
+    <ul>
+      <li><a href="./index.html"><span class="nav-ico" aria-hidden="true">🏠</span><span>대문</span></a></li>
+      <li><a href="./walkthrough.html" aria-current="page"><span class="nav-ico" aria-hidden="true">🎯</span><span>공략</span></a></li>
+      <li><a href="./tips.html"><span class="nav-ico" aria-hidden="true">🔑</span><span>팁·금고</span></a></li>
+      <li><a href="./culture.html"><span class="nav-ico" aria-hidden="true">🇺🇸</span><span>문화해설</span></a></li>
+      <li><a href="./endings.html"><span class="nav-ico" aria-hidden="true">🏁</span><span>엔딩</span></a></li>
+    </ul>
+  </nav>
+
+  <dialog id="image-dialog" class="app-dialog" closedby="any" aria-labelledby="image-dialog-title">
+    <div class="dialog-header">
+      <h1 id="image-dialog-title">전술 지도 확대</h1>
+      <form method="dialog">
+        <button type="submit" class="icon-btn" autofocus>닫기 ✕</button>
+      </form>
+    </div>
+    <div class="dialog-body">
+      <img id="image-dialog-img" src="./assets/maps/ch3-sinfrontera-heist.svg" alt="확대 지도" width="960" height="520">
+      <p id="image-dialog-caption" style="font-size:0.88rem;color:var(--text-muted)"></p>
+    </div>
+  </dialog>
+
+  <dialog id="settings-dialog" class="app-dialog" closedby="any" aria-labelledby="settings-dialog-title">
+    <div class="dialog-header">
+      <h1 id="settings-dialog-title">⚙️ 화면 테마 &amp; 진행도 백업</h1>
+      <form method="dialog">
+        <button type="submit" class="icon-btn" autofocus>닫기 ✕</button>
+      </form>
+    </div>
+    <div class="dialog-body">
+      <div>
+        <h2 style="font-size:0.95rem;margin-bottom:0.45rem">화면 테마 설정</h2>
+        <div class="theme-options">
+          <button type="button" class="theme-btn" data-theme-choice="system" aria-pressed="true">시스템 설정</button>
+          <button type="button" class="theme-btn" data-theme-choice="dark" aria-pressed="false">다크 모드</button>
+          <button type="button" class="theme-btn" data-theme-choice="light" aria-pressed="false">라이트 모드</button>
+        </div>
+      </div>
+      <div style="border-top:1px solid var(--border-subtle);padding-top:0.85rem">
+        <h2 style="font-size:0.95rem;margin-bottom:0.45rem">진행도 백업·복원</h2>
+        <div class="cta-row">
+          <button type="button" id="export-progress-btn" class="btn-secondary">📤 백업 다운로드</button>
+          <label class="btn-secondary" style="cursor:pointer">
+            📥 백업 불러오기
+            <input type="file" id="import-progress-input" accept="application/json" class="visually-hidden">
+          </label>
+          <button type="button" id="reset-progress-btn" class="icon-btn" style="color:var(--accent-red)">초기화</button>
+        </div>
+        <p id="import-status" style="font-size:0.84rem;color:var(--accent-green);margin-top:0.4rem"></p>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="./data/missions.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720" width="1000" height="720">
+  <defs>
+    <linearGradient id="sea" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#081426"/>
+      <stop offset="100%" stop-color="#0e223d"/>
+    </linearGradient>
+    <linearGradient id="land" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1d3549"/>
+      <stop offset="100%" stop-color="#15283a"/>
+    </linearGradient>
+    <marker id="arrowPink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L10,5 L0,9 z" fill="#ff4da6"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="720" fill="url(#sea)"/>
+  <!-- Grid -->
+  <g stroke="#1b3a57" stroke-width="1" opacity="0.45">
+    <line x1="0" y1="180" x2="1000" y2="180"/>
+    <line x1="0" y1="360" x2="1000" y2="360"/>
+    <line x1="0" y1="540" x2="1000" y2="540"/>
+    <line x1="250" y1="0" x2="250" y2="720"/>
+    <line x1="500" y1="0" x2="500" y2="720"/>
+    <line x1="750" y1="0" x2="750" y2="720"/>
+  </g>
+  <!-- Title -->
+  <rect x="24" y="20" width="440" height="58" rx="10" fill="#091322" fill-opacity="0.88" stroke="#00e5ff" stroke-width="1.5"/>
+  <text x="42" y="45" font-family="'Malgun Gothic', sans-serif" font-size="19" font-weight="800" fill="#ffffff">레오니다 주 (Leonida) 메인 진행 &amp; 거점 전술 지도</text>
+  <text x="42" y="67" font-family="'Malgun Gothic', sans-serif" font-size="13" fill="#7dd3fc">핑크 점선: Ch.1 → Ch.5 해피엔딩 루트 · 시안 마커: S급 추천 사이드</text>
+
+  <!-- Leonida Peninsula -->
+  <path d="M220,70 L780,70 L835,160 L820,310 L840,420 L800,520 L700,560 L600,555 L460,520 L340,470 L240,390 L195,280 L215,170 Z" fill="url(#land)" stroke="#38bdf8" stroke-width="2.5"/>
+  <!-- Grassrivers Wetland -->
+  <path d="M400,320 Q530,290 650,350 Q670,455 560,485 Q420,470 385,390 Z" fill="#183d39" stroke="#2dd4bf" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <!-- Mount Kalaga -->
+  <path d="M350,115 L440,85 L540,120 L500,175 L370,170 Z" fill="#23404e" stroke="#4ade80" stroke-width="1.5"/>
+  <!-- Leonida Keys Chain -->
+  <g fill="#22455a" stroke="#38bdf8" stroke-width="2">
+    <ellipse cx="670" cy="605" rx="46" ry="16"/>
+    <ellipse cx="565" cy="632" rx="42" ry="15"/>
+    <ellipse cx="455" cy="650" rx="52" ry="17"/>
+    <ellipse cx="345" cy="662" rx="34" ry="14"/>
+  </g>
+  <!-- Keys Bridges -->
+  <path d="M710,555 L685,595 M630,612 L602,625 M525,638 L502,645 M406,654 L378,660" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Chapter Progression Route -->
+  <path d="M455,650 Q310,590 265,375 Q460,335 765,355 Q815,415 795,470 Q660,565 465,640" fill="none" stroke="#ff4da6" stroke-width="3.5" stroke-dasharray="10,7" marker-end="url(#arrowPink)"/>
+
+  <!-- Regions & Chapter Nodes -->
+  <!-- Ch.1 Keys -->
+  <g transform="translate(455,648)">
+    <circle r="16" fill="#ff2e93" stroke="#fff" stroke-width="2.5"/>
+    <text y="5" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="800" fill="#fff">1</text>
+    <rect x="-135" y="-56" width="270" height="36" rx="7" fill="#0c1526" stroke="#ff4da6"/>
+    <text y="-41" text-anchor="middle" font-family="'Malgun Gothic', sans-serif" font-size="13" font-weight="700" fill="#fff">Ch.1 레오니다 키스 / 키 렌토</text>
+    <text y="-25" text-anchor="middle" font-family="'Malgun Gothic', sans-serif" font-size="11" fill="#fbcfe8">제이슨 집 · 조이 정비소 · 난파선 · Ch.5 다리 엔딩</text>
+  </g>
+
+  <!-- Ch.2 Port Gellhorn -->
+  <g transform="translate(260,360)">
+    <circle r="16" fill="#ff2e93" stroke="#fff" stroke-width="2.5"/>
+    <text y="5" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="800" fill="#fff">2</text>
+    <rect x="-150" y="-62" width="245" height="38" rx="7" fill="#0c1526" stroke="#ff4da6"/>
+    <text x="-27" y="-45" text-anchor="middle" font-family="'Malgun Gothic', sans-serif" font-size="13" font-weight="700" fill="#fff">Ch.2 포트 겔혼 (Port Gellhorn)</text>
+    <text x="-27" y="-29" text-anchor="middle" font-family="'Malgun Gothic', sans-serif" font-size="11" fill="#fde047">스탈렛 모텔 · 킹핀 볼링장 금고 [0300]</text>
+  </g>
+
+  <!-- Ch.3 Vice City -->
+  <g transform="translate(775,345)">
+    <circle r="16" fill="#ff2e93" stroke="#fff" stroke-width="2.5"/>
+    <text y="5" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="800" fill="#fff">3</text>
+    <rect x="-115" y="-62" width="235" height="38" rx="7" fill="#0c1526" stroke="#ff4da6"/>
+    <text x="2" y="-45" text-anchor="middle" font-family="'Malgun Gothic', sans-serif" font-size="13" font-weight="700" fill="#fff">Ch.3 바이스 시티 (Vice City)</text>
+    <text x="2" y="-29" text-anchor="middle" font-family="'Malgun Gothic', sans-serif" font-size="11" fill="#fbcfe8">베이사이드 201호 · 신프론테라 은행 습격</text>
+  </g>
+
+  <!-- Ch.4 Ocean Beach & VCIA -->
+  <g transform="translate(790,468)">
+    <circle r="16" fill="#ff2e93" stroke="#fff" stroke-width="2.5"/>
+    <text y="5" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="800" fill="#fff">4</text>
+    <rect x="-130" y="24" width="250" height="38" rx="7" fill="#0c1526" stroke="#ff4da6"/>
+    <text x="-5" y="40" text-anchor="middle" font-family="'Malgun Gothic', sans-serif" font-size="13" font-weight="700" fill="#fff">Ch.4 오션 비치 &amp; 국제공항 (VCIA)</text>
+    <text x="-5" y="56" text-anchor="middle" font-family="'Malgun Gothic', sans-serif" font-size="11" fill="#fbcfe8">Y호텔 701호 · 공항 테이크다운 ($250K)</text>
+  </g>
+
+  <!-- Mount Kalaga Side -->
+  <g transform="translate(445,130)">
+    <circle r="13" fill="#00e5ff" stroke="#fff" stroke-width="2"/>
+    <text y="4" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="800" fill="#06121f">S</text>
+    <rect x="-115" y="20" width="230" height="36" rx="7" fill="#091b2c" stroke="#00e5ff"/>
+    <text y="36" text-anchor="middle" font-family="'Malgun Gothic', sans-serif" font-size="12" font-weight="700" fill="#67e8f9">마운트 칼라가 (Mount Kalaga)</text>
+    <text y="51" text-anchor="middle" font-family="'Malgun Gothic', sans-serif" font-size="11" fill="#e2e8f0">브렛 보겔 사냥 덱 (고급 저격소총 해금)</text>
+  </g>
+
+  <!-- Ambrosia & Sundown Airfield -->
+  <g transform="translate(600,235)">
+    <circle r="13" fill="#00e5ff" stroke="#fff" stroke-width="2"/>
+    <text y="4" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="800" fill="#06121f">S</text>
+    <rect x="-105" y="-54" width="220" height="36" rx="7" fill="#091b2c" stroke="#00e5ff"/>
+    <text x="5" y="-38" text-anchor="middle" font-family="'Malgun Gothic', sans-serif" font-size="12" font-weight="700" fill="#67e8f9">앰브로시아 / 선다운 비행장</text>
+    <text x="5" y="-23" text-anchor="middle" font-family="'Malgun Gothic', sans-serif" font-size="11" fill="#e2e8f0">파일럿 피트 항공 밀수 · 팜 픽스 금고 [2121]</text>
+  </g>
+
+  <!-- Grassrivers Side -->
+  <g transform="translate(525,395)">
+    <circle r="13" fill="#00e5ff" stroke="#fff" stroke-width="2"/>
+    <text y="4" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="800" fill="#06121f">S</text>
+    <rect x="-105" y="20" width="210" height="36" rx="7" fill="#091b2c" stroke="#2dd4bf"/>
+    <text y="36" text-anchor="middle" font-family="'Malgun Gothic', sans-serif" font-size="12" font-weight="700" fill="#5eead4">그래스리버스 (Grassrivers)</text>
+    <text y="51" text-anchor="middle" font-family="'Malgun Gothic', sans-serif" font-size="11" fill="#e2e8f0">커크 스컹크 에이프 · 늪지대 수송</text>
+  </g>
+
+  <!-- Legend Box -->
+  <rect x="24" y="596" width="250" height="104" rx="10" fill="#091322" fill-opacity="0.9" stroke="#334155"/>
+  <text x="40" y="620" font-family="'Malgun Gothic', sans-serif" font-size="13" font-weight="800" fill="#fff">지도 범례 (인게임 아이콘 기준)</text>
+  <circle cx="48" cy="642" r="7" fill="#ff2e93"/>
+  <text x="64" y="646" font-family="'Malgun Gothic', sans-serif" font-size="12" fill="#e2e8f0">핑크 아이콘: 메인 스토리 미션 (1~5장)</text>
+  <circle cx="48" cy="665" r="7" fill="#00e5ff"/>
+  <text x="64" y="669" font-family="'Malgun Gothic', sans-serif" font-size="12" fill="#e2e8f0">시안 S: S급 추천 사이드 / 파밍 거점</text>
+  <line x1="40" y1="686" x2="58" y2="686" stroke="#fbbf24" stroke-width="3.5"/>
+  <text x="64" y="690" font-family="'Malgun Gothic', sans-serif" font-size="12" fill="#fde047">노란선: 레오니다 키스 해상 다리</text>
+</svg>

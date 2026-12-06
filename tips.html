@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem('color-scheme');
+      if (saved) document.querySelector('meta[name="color-scheme"]').content = saved;
+    } catch {}
+  </script>
+  <title>무스포 팁 · PS5 조작 · 금고 번호 — GTA 6 공략</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/maps/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body data-page="tips">
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <a class="brand-link" href="./index.html">
+        <span class="brand-badge">GTA VI</span>
+        <span>해피엔딩 공략</span>
+      </a>
+      <nav class="desktop-nav" aria-label="주 메뉴">
+        <a href="./index.html">대문</a>
+        <a href="./walkthrough.html">메인·사이드 공략</a>
+        <a href="./tips.html" aria-current="page">무스포 팁·금고</a>
+        <a href="./culture.html">미국 문화 해설</a>
+        <a href="./endings.html">엔딩 분기</a>
+      </nav>
+      <div class="top-actions">
+        <button type="button" id="open-settings-btn" class="icon-btn">⚙️ 설정·백업</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="progress-panel" aria-labelledby="tips-hero-title">
+      <div class="tag-row">
+        <span class="tag tag-happy">스토리 스포일러 ZERO</span>
+        <span class="tag tag-side">PS5 듀얼센스 기준</span>
+      </div>
+      <h1 id="tips-hero-title" class="hero-title">무스포 진행 팁 · PS5 조작 · 고정 금고 &amp; 한정 무기</h1>
+      <p style="font-size:0.9rem;color:var(--text-muted)">
+        스토리 줄거리를 가리지 않으면서 플레이 쾌적도와 생존율을 확 높여주는 필수 팁과 금고 비밀번호 모음입니다.
+      </p>
+    </section>
+
+    <section aria-labelledby="ps5-controls-heading">
+      <div class="section-head">
+        <h2 id="ps5-controls-heading">🎮 PS5 듀얼센스 핵심 조작 &amp; 편의 기능</h2>
+      </div>
+      <div class="grid-host">
+        <div id="ps5-controls-grid" class="card-grid three-col"></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="system-rules-heading">
+      <div class="section-head">
+        <h2 id="system-rules-heading">🛡️ 시스템 생존 수칙 (세이브·현금·인벤토리)</h2>
+      </div>
+      <div class="grid-host">
+        <div id="system-rules-grid" class="card-grid"></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="chapter-tips-heading">
+      <div class="section-head">
+        <h2 id="chapter-tips-heading">📌 챕터 1~5 구간별 무스포 요약 팁</h2>
+      </div>
+      <div class="grid-host">
+        <div id="chapter-tips-grid" class="card-grid"></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="safe-codes-heading">
+      <div class="section-head">
+        <h2 id="safe-codes-heading">🔑 주요 고정 금고 비밀번호 9곳</h2>
+        <span class="section-note">일반 편의점 금고는 매번 랜덤(메모지·직원 협박 확인)</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">장소</th>
+              <th scope="col">지역 / 시점</th>
+              <th scope="col">비밀번호</th>
+              <th scope="col">비고</th>
+            </tr>
+          </thead>
+          <tbody id="safe-codes-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="missable-weapons-heading">
+      <div class="section-head">
+        <h2 id="missable-weapons-heading">⚠️ 놓치면 영구 소실되는 한정 무기 3종</h2>
+      </div>
+      <div class="grid-host">
+        <div id="missable-weapons-grid" class="card-grid three-col"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>GTA 6 PS5 무스포 팁 &amp; 금고 데이터</span>
+    <a href="./walkthrough.html">메인 미션 공략으로 돌아가기 →</a>
+  </footer>
+
+  <nav class="mobile-nav" aria-label="모바일 하단 메뉴">
+    <ul>
+      <li><a href="./index.html"><span class="nav-ico" aria-hidden="true">🏠</span><span>대문</span></a></li>
+      <li><a href="./walkthrough.html"><span class="nav-ico" aria-hidden="true">🎯</span><span>공략</span></a></li>
+      <li><a href="./tips.html" aria-current="page"><span class="nav-ico" aria-hidden="true">🔑</span><span>팁·금고</span></a></li>
+      <li><a href="./culture.html"><span class="nav-ico" aria-hidden="true">🇺🇸</span><span>문화해설</span></a></li>
+      <li><a href="./endings.html"><span class="nav-ico" aria-hidden="true">🏁</span><span>엔딩</span></a></li>
+    </ul>
+  </nav>
+
+  <dialog id="settings-dialog" class="app-dialog" closedby="any" aria-labelledby="settings-dialog-title">
+    <div class="dialog-header">
+      <h1 id="settings-dialog-title">⚙️ 화면 테마 &amp; 진행도 백업</h1>
+      <form method="dialog">
+        <button type="submit" class="icon-btn" autofocus>닫기 ✕</button>
+      </form>
+    </div>
+    <div class="dialog-body">
+      <div>
+        <h2 style="font-size:0.95rem;margin-bottom:0.45rem">화면 테마 설정</h2>
+        <div class="theme-options">
+          <button type="button" class="theme-btn" data-theme-choice="system" aria-pressed="true">시스템 설정</button>
+          <button type="button" class="theme-btn" data-theme-choice="dark" aria-pressed="false">다크 모드</button>
+          <button type="button" class="theme-btn" data-theme-choice="light" aria-pressed="false">라이트 모드</button>
+        </div>
+      </div>
+      <div style="border-top:1px solid var(--border-subtle);padding-top:0.85rem">
+        <h2 style="font-size:0.95rem;margin-bottom:0.45rem">진행도 백업·복원</h2>
+        <div class="cta-row">
+          <button type="button" id="export-progress-btn" class="btn-secondary">📤 백업 다운로드</button>
+          <label class="btn-secondary" style="cursor:pointer">
+            📥 백업 불러오기
+            <input type="file" id="import-progress-input" accept="application/json" class="visually-hidden">
+          </label>
+          <button type="button" id="reset-progress-btn" class="icon-btn" style="color:var(--accent-red)">초기화</button>
+        </div>
+        <p id="import-status" style="font-size:0.84rem;color:var(--accent-green);margin-top:0.4rem"></p>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="./data/tips.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

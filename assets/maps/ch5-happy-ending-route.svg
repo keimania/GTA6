@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <rect width="960" height="540" fill="#0b1020"/>
+  <text x="32" y="42" font-family="'Malgun Gothic', sans-serif" font-size="22" font-weight="800" fill="#ffffff">Ch.5 진엔딩 (해피엔딩) 직진 분기 플로우차트</text>
+  <text x="32" y="68" font-family="'Malgun Gothic', sans-serif" font-size="13" fill="#f9a8d4">다른 분기에서 헤매지 않으려면 핑크색(❤️ 해피엔딩 루트) 화살표만 그대로 따라가세요.</text>
+
+  <!-- 3 Pillars Box -->
+  <rect x="32" y="92" width="896" height="106" rx="12" fill="#131e36" stroke="#00e5ff" stroke-width="2"/>
+  <text x="52" y="120" font-family="'Malgun Gothic', sans-serif" font-size="15" font-weight="800" fill="#00e5ff">사전 점검: '정직한 에이브 / 수수료 송금' 직전 수동 저장 + 3대 누적 조건 확인</text>
+  <text x="52" y="148" font-family="'Malgun Gothic', sans-serif" font-size="13" fill="#ffffff">① 관계도: 최고 4/4단계 [뜨거운 동행 (Hot Together)]</text>
+  <text x="480" y="148" font-family="'Malgun Gothic', sans-serif" font-size="13" fill="#ffffff">② 범죄 프로파일: [프로페셔널] 또는 [하든드] (사이코 X)</text>
+  <text x="52" y="176" font-family="'Malgun Gothic', sans-serif" font-size="13" fill="#fde047">③ 벅미 가족 저축 (Family Savings): $2,000,000 이상 입금 완료 (출금 불가 계좌 기준)</text>
+
+  <!-- Node 1: Protective Custody -->
+  <rect x="32" y="232" width="280" height="122" rx="12" fill="#1b1535" stroke="#ff4da6" stroke-width="2.5"/>
+  <text x="50" y="260" font-family="'Malgun Gothic', sans-serif" font-size="14" font-weight="800" fill="#ff7ab8">1차 분기: 보호 구금 (Protective Custody)</text>
+  <text x="50" y="286" font-family="'Malgun Gothic', sans-serif" font-size="12.5" fill="#fff">• 초반 대화: 루시아와 결별 선택 금지</text>
+  <text x="50" y="310" font-family="'Malgun Gothic', sans-serif" font-size="12.5" fill="#86efac">• 멘데스 대치: 기다리지 말고 즉시</text>
+  <text x="50" y="332" font-family="'Malgun Gothic', sans-serif" font-size="13" font-weight="800" fill="#fde047">  [멘데스 사살 (Shoot Méndez)] 선택!</text>
+
+  <!-- Happy Arrow 1 -> 2 -->
+  <path d="M316,293 L366,293" stroke="#ff4da6" stroke-width="4"/>
+  <polygon points="364,286 376,293 364,300" fill="#ff4da6"/>
+
+  <!-- Node 2: Bridge -->
+  <rect x="378" y="232" width="265" height="122" rx="12" fill="#1b1535" stroke="#ff4da6" stroke-width="2.5"/>
+  <text x="396" y="260" font-family="'Malgun Gothic', sans-serif" font-size="14" font-weight="800" fill="#ff7ab8">2차 분기: 여정의 끝 (다리 추격전)</text>
+  <text x="396" y="286" font-family="'Malgun Gothic', sans-serif" font-size="12.5" fill="#fff">• 키 렌토 남쪽 다리 대치 프롬프트:</text>
+  <text x="396" y="310" font-family="'Malgun Gothic', sans-serif" font-size="13" font-weight="800" fill="#fde047">  [헤엄쳐 탈출 (Swim For It)] 선택!</text>
+  <text x="396" y="334" font-family="'Malgun Gothic', sans-serif" font-size="12.5" fill="#86efac">• 이어지는 QTE: [출구 (Exit)] 입력</text>
+
+  <!-- Happy Arrow 2 -> 3 -->
+  <path d="M647,293 L697,293" stroke="#4ade80" stroke-width="4"/>
+  <polygon points="695,286 707,293 695,300" fill="#4ade80"/>
+
+  <!-- Node 3: Best Ending -->
+  <rect x="708" y="222" width="220" height="142" rx="12" fill="#102b26" stroke="#4ade80" stroke-width="3"/>
+  <text x="724" y="252" font-family="'Malgun Gothic', sans-serif" font-size="15" font-weight="800" fill="#4ade80">❤️ 진엔딩 달성!</text>
+  <text x="724" y="276" font-family="'Malgun Gothic', sans-serif" font-size="13" font-weight="700" fill="#fff">해피 엔딩 (2년 후 재회)</text>
+  <text x="724" y="302" font-family="'Malgun Gothic', sans-serif" font-size="12" fill="#d1fae5">• 루시아 탈출 성공 + 200만 달러</text>
+  <text x="724" y="322" font-family="'Malgun Gothic', sans-serif" font-size="12" fill="#d1fae5">  자금으로 제이슨 법적 석방 성사</text>
+  <text x="724" y="344" font-family="'Malgun Gothic', sans-serif" font-size="12" fill="#fde047">• 아들 토미와 함께 가족 완전체 재회</text>
+
+  <!-- Bad Path Warning -->
+  <rect x="32" y="394" width="896" height="114" rx="10" fill="#23121e" stroke="#f43f5e" stroke-width="1.5"/>
+  <text x="52" y="424" font-family="'Malgun Gothic', sans-serif" font-size="14" font-weight="800" fill="#fb7185">⚠️ 피해야 할 함정 분기 (배드/새드 엔딩 주의)</text>
+  <text x="52" y="450" font-family="'Malgun Gothic', sans-serif" font-size="12.5" fill="#ffe4e6">• 멘데스 앞에서 총을 쏘지 않고 타이머를 끝까지 기다리면 → [거래 수락] 타워 루트로 빠져 배신·사망 엔딩 위험!</text>
+  <text x="52" y="472" font-family="'Malgun Gothic', sans-serif" font-size="12.5" fill="#ffe4e6">• 다리에서 [항복 거부 (No Surrender)]를 고르면 → 굿엔딩 불가 / 벅미 가족 저축 $200만 미달 시 → 제이슨 장기 복역 엔딩!</text>
+  <text x="52" y="494" font-family="'Malgun Gothic', sans-serif" font-size="12.5" fill="#fda4af">• 모든 다른 엔딩이 궁금하다면 '수수료 송금' 직전 수동 저장을 해두고 [엔딩 분기 페이지]에서 별도 확인하세요.</text>
+</svg>

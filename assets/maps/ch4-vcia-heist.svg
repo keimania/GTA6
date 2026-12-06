@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500">
+  <rect width="960" height="500" fill="#081321"/>
+  <text x="32" y="44" font-family="'Malgun Gothic', sans-serif" font-size="22" font-weight="800" fill="#ffffff">Ch.4 하이라이트: VCIA 테이크다운 (바이스 시티 국제공항) 침투 도해</text>
+  <text x="32" y="70" font-family="'Malgun Gothic', sans-serif" font-size="13.5" fill="#7dd3fc">보상 $250,000 + 트로피 [Hi-Jacked] + 한정 무기 [프란시스코의 LMG-6] 회수 필수!</text>
+
+  <!-- Map Layout Zones -->
+  <rect x="32" y="100" width="275" height="270" rx="12" fill="#122136" stroke="#00e5ff" stroke-width="2"/>
+  <text x="52" y="132" font-family="sans-serif" font-size="13" font-weight="800" fill="#00e5ff">ZONE 1 · 화물 터미널</text>
+  <text x="52" y="160" font-family="'Malgun Gothic', sans-serif" font-size="15" font-weight="800" fill="#fff">은신 침투 &amp; 무소음 제압</text>
+  <text x="52" y="192" font-family="'Malgun Gothic', sans-serif" font-size="12.5" fill="#cbd5e1">1. 네이트와 함께 화물 구역 잠입</text>
+  <text x="52" y="218" font-family="'Malgun Gothic', sans-serif" font-size="12.5" fill="#fff">2. '재니스(Janice)' &amp; '오마르(Omar)'</text>
+  <text x="52" y="242" font-family="'Malgun Gothic', sans-serif" font-size="12.5" fill="#fde047">   → 소음기/근접으로 무소음 기절!</text>
+  <text x="52" y="274" font-family="'Malgun Gothic', sans-serif" font-size="12.5" fill="#cbd5e1">3. 조기 경보가 울리면 적 병력이</text>
+  <text x="52" y="296" font-family="'Malgun Gothic', sans-serif" font-size="12.5" fill="#cbd5e1">   대폭 증가하므로 시야각 주의</text>
+  <text x="52" y="336" font-family="'Malgun Gothic', sans-serif" font-size="12" font-weight="700" fill="#86efac">선행 조건: 헤드라이너 &amp; 공항 준비 4종</text>
+
+  <path d="M312,235 L338,235" stroke="#ff4da6" stroke-width="3"/>
+
+  <rect x="342" y="100" width="275" height="270" rx="12" fill="#1b1533" stroke="#ff4da6" stroke-width="2.5"/>
+  <text x="362" y="132" font-family="sans-serif" font-size="13" font-weight="800" fill="#ff4da6">ZONE 2 · 활주로 &amp; 금고 구역</text>
+  <text x="362" y="160" font-family="'Malgun Gothic', sans-serif" font-size="15" font-weight="800" fill="#fff">코델 일당 배신 &amp; 한정 무기</text>
+  <text x="362" y="192" font-family="'Malgun Gothic', sans-serif" font-size="12.5" fill="#cbd5e1">1. 라울 일당이 코델 세력과 충돌</text>
+  <text x="362" y="218" font-family="'Malgun Gothic', sans-serif" font-size="12.5" fill="#cbd5e1">2. 제이슨 &amp; 안드레아: 현금 포대 확보</text>
+  <rect x="358" y="238" width="244" height="72" rx="8" fill="#2d153b" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="370" y="260" font-family="'Malgun Gothic', sans-serif" font-size="13" font-weight="800" fill="#fde047">⚠️ 놓치면 영구 소실! 한정 무기</text>
+  <text x="370" y="282" font-family="'Malgun Gothic', sans-serif" font-size="12.5" fill="#fff">프란시스코의 LMG-6</text>
+  <text x="370" y="300" font-family="'Malgun Gothic', sans-serif" font-size="11.5" fill="#fbcfe8">교전 중 바닥/적 드롭 확인 후 즉시 습득</text>
+  <text x="362" y="340" font-family="'Malgun Gothic', sans-serif" font-size="12" fill="#cbd5e1">3. 트렁크/인벤토리 여유 공간 사전 확인</text>
+
+  <path d="M622,235 L648,235" stroke="#ff4da6" stroke-width="3"/>
+
+  <rect x="652" y="100" width="276" height="270" rx="12" fill="#122136" stroke="#4ade80" stroke-width="2"/>
+  <text x="672" y="132" font-family="sans-serif" font-size="13" font-weight="800" fill="#4ade80">ZONE 3 · 여객기 탈출</text>
+  <text x="672" y="160" font-family="'Malgun Gothic', sans-serif" font-size="15" font-weight="800" fill="#fff">바이스 시티 베이 비상 착수</text>
+  <text x="672" y="192" font-family="'Malgun Gothic', sans-serif" font-size="12.5" fill="#cbd5e1">1. 루시아 &amp; 라울: 여객기 탑승</text>
+  <text x="672" y="218" font-family="'Malgun Gothic', sans-serif" font-size="12.5" fill="#cbd5e1">2. 활주로 총격전 돌파 후 이륙</text>
+  <text x="672" y="244" font-family="'Malgun Gothic', sans-serif" font-size="12.5" fill="#cbd5e1">3. 바이스 시티 만(Bay) 해상 착수</text>
+  <text x="672" y="282" font-family="'Malgun Gothic', sans-serif" font-size="13" font-weight="800" fill="#86efac">💰 보상 $250,000 획득!</text>
+  <text x="672" y="308" font-family="'Malgun Gothic', sans-serif" font-size="12" fill="#e2e8f0">→ Ch.5 진엔딩 조건($200만 저축)을</text>
+  <text x="672" y="328" font-family="'Malgun Gothic', sans-serif" font-size="12" fill="#e2e8f0">   위해 벅미 가족 저축에 전액 이체 권장</text>
+
+  <rect x="32" y="392" width="896" height="82" rx="10" fill="#111c33" stroke="#334155"/>
+  <text x="52" y="424" font-family="'Malgun Gothic', sans-serif" font-size="13.5" font-weight="800" fill="#ff7ab8">🚨 챕터 4 직후 주의사항: 다음 미션 '석양 (Sunset)' 진행 전 반드시 수동 저장!</text>
+  <text x="52" y="450" font-family="'Malgun Gothic', sans-serif" font-size="12.5" fill="#cbd5e1">GTA 6는 임무 다시하기가 없습니다. VCIA 테이크다운 완료 직후 수동 저장 슬롯을 하나 남겨두고 Ch.5 최종장으로 진입하세요.</text>
+</svg>

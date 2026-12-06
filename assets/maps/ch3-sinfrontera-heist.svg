@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520">
+  <rect width="960" height="520" fill="#0a1222"/>
+  <g stroke="#1e293b" stroke-width="1">
+    <line x1="0" y1="130" x2="960" y2="130"/>
+    <line x1="0" y1="260" x2="960" y2="260"/>
+    <line x1="0" y1="390" x2="960" y2="390"/>
+    <line x1="240" y1="0" x2="240" y2="520"/>
+    <line x1="480" y1="0" x2="480" y2="520"/>
+    <line x1="720" y1="0" x2="720" y2="520"/>
+  </g>
+  <text x="32" y="44" font-family="'Malgun Gothic', sans-serif" font-size="22" font-weight="800" fill="#ffffff">Ch.3 피날레: 카르텔 습격 (신프론테라 국립은행) 4단계 전술도</text>
+  <text x="32" y="70" font-family="'Malgun Gothic', sans-serif" font-size="13.5" fill="#7dd3fc">보상 $120,000 + 트로피 [Break the Bank] · 핵심 목표: 비살상 제압으로 니콜 생존 &amp; 프로페셔널 성향 유지</text>
+
+  <!-- Step 1 -->
+  <rect x="32" y="110" width="205" height="250" rx="12" fill="#131f38" stroke="#00e5ff" stroke-width="2"/>
+  <text x="50" y="140" font-family="sans-serif" font-size="13" font-weight="800" fill="#00e5ff">STEP 1 · 사전 준비</text>
+  <text x="50" y="168" font-family="'Malgun Gothic', sans-serif" font-size="15" font-weight="800" fill="#fff">기지국 &amp; 장비 세팅</text>
+  <text x="50" y="198" font-family="'Malgun Gothic', sans-serif" font-size="12.5" fill="#cbd5e1">• 회사 자산: 피트 무기 확보</text>
+  <text x="50" y="222" font-family="'Malgun Gothic', sans-serif" font-size="12.5" fill="#cbd5e1">• 숨겨진 폭탄: 기지국 설치</text>
+  <text x="50" y="246" font-family="'Malgun Gothic', sans-serif" font-size="12.5" fill="#fde047">  → 은행 내 제한시간 연장!</text>
+  <text x="50" y="280" font-family="'Malgun Gothic', sans-serif" font-size="12.5" fill="#cbd5e1">• 대용량 탄창 카빈/샷건</text>
+  <text x="50" y="304" font-family="'Malgun Gothic', sans-serif" font-size="12.5" fill="#cbd5e1">• 방탄복 풀충전 필수</text>
+  <text x="50" y="338" font-family="'Malgun Gothic', sans-serif" font-size="12" font-weight="700" fill="#ff7ab8">⚠️ 진입 전 수동 저장 권장</text>
+
+  <path d="M242,235 L268,235" stroke="#ff4da6" stroke-width="3" stroke-dasharray="4,3"/>
+
+  <!-- Step 2 -->
+  <rect x="272" y="110" width="205" height="250" rx="12" fill="#181632" stroke="#ff4da6" stroke-width="2.5"/>
+  <text x="290" y="140" font-family="sans-serif" font-size="13" font-weight="800" fill="#ff4da6">STEP 2 · 로비 제압</text>
+  <text x="290" y="168" font-family="'Malgun Gothic', sans-serif" font-size="15" font-weight="800" fill="#fff">무살상 제압 (핵심!)</text>
+  <text x="290" y="198" font-family="'Malgun Gothic', sans-serif" font-size="12.5" fill="#86efac">❤️ 해피엔딩/생존 분기:</text>
+  <text x="290" y="222" font-family="'Malgun Gothic', sans-serif" font-size="12.5" fill="#fff">• 경비원 즉시 사살 금지</text>
+  <text x="290" y="246" font-family="'Malgun Gothic', sans-serif" font-size="12.5" fill="#fff">• 은신 제압 또는 손의</text>
+  <text x="290" y="268" font-family="'Malgun Gothic', sans-serif" font-size="12.5" fill="#fff">  총기만 정밀 사격해 무력화</text>
+  <text x="290" y="302" font-family="'Malgun Gothic', sans-serif" font-size="12.5" fill="#7dd3fc">→ 동료 '니콜' 생존 달성</text>
+  <text x="290" y="326" font-family="'Malgun Gothic', sans-serif" font-size="12.5" fill="#7dd3fc">→ 프로페셔널 성향 유지</text>
+
+  <path d="M482,235 L508,235" stroke="#ff4da6" stroke-width="3" stroke-dasharray="4,3"/>
+
+  <!-- Step 3 -->
+  <rect x="512" y="110" width="205" height="250" rx="12" fill="#131f38" stroke="#fbbf24" stroke-width="2"/>
+  <text x="530" y="140" font-family="sans-serif" font-size="13" font-weight="800" fill="#fbbf24">STEP 3 · 금고 돌파</text>
+  <text x="530" y="168" font-family="'Malgun Gothic', sans-serif" font-size="15" font-weight="800" fill="#fff">금고 폭파 &amp; 현금 회수</text>
+  <text x="530" y="198" font-family="'Malgun Gothic', sans-serif" font-size="12.5" fill="#cbd5e1">• 확보한 폭약으로 금고 개방</text>
+  <text x="530" y="222" font-family="'Malgun Gothic', sans-serif" font-size="12.5" fill="#cbd5e1">• 시간 내 최우선 현금 수납</text>
+  <text x="530" y="246" font-family="'Malgun Gothic', sans-serif" font-size="12.5" fill="#cbd5e1">• 미싱 링크에서 미리 챙긴</text>
+  <text x="530" y="268" font-family="'Malgun Gothic', sans-serif" font-size="12.5" fill="#fde047">  [몬티 1922 피스톨] 체크</text>
+  <text x="530" y="304" font-family="'Malgun Gothic', sans-serif" font-size="12.5" fill="#cbd5e1">• 제이슨↔루시아 교대 엄호</text>
+  <text x="530" y="328" font-family="'Malgun Gothic', sans-serif" font-size="12.5" fill="#cbd5e1">  (방향키 우측 홀드 전환)</text>
+
+  <path d="M722,235 L748,235" stroke="#ff4da6" stroke-width="3" stroke-dasharray="4,3"/>
+
+  <!-- Step 4 -->
+  <rect x="752" y="110" width="176" height="250" rx="12" fill="#131f38" stroke="#4ade80" stroke-width="2"/>
+  <text x="770" y="140" font-family="sans-serif" font-size="13" font-weight="800" fill="#4ade80">STEP 4 · 탈출</text>
+  <text x="770" y="168" font-family="'Malgun Gothic', sans-serif" font-size="15" font-weight="800" fill="#fff">SWAT 저지 &amp; 버스</text>
+  <text x="770" y="198" font-family="'Malgun Gothic', sans-serif" font-size="12.5" fill="#cbd5e1">• 정면 돌파 시 엄폐 필수</text>
+  <text x="770" y="222" font-family="'Malgun Gothic', sans-serif" font-size="12.5" fill="#cbd5e1">• 장갑 SWAT 헤드샷 제압</text>
+  <text x="770" y="246" font-family="'Malgun Gothic', sans-serif" font-size="12.5" fill="#cbd5e1">• 탈출 버스 탑승 후 도주</text>
+  <text x="770" y="280" font-family="'Malgun Gothic', sans-serif" font-size="12.5" fill="#86efac">💰 $120,000 획득 후</text>
+  <text x="770" y="304" font-family="'Malgun Gothic', sans-serif" font-size="12.5" fill="#86efac">  벅미 가족저축에 예금!</text>
+
+  <!-- Bottom Tip Bar -->
+  <rect x="32" y="390" width="896" height="96" rx="10" fill="#111c33" stroke="#334155"/>
+  <text x="52" y="422" font-family="'Malgun Gothic', sans-serif" font-size="14" font-weight="800" fill="#fde047">💡 PS5 전투 &amp; 해피엔딩 핵심 체크포인트</text>
+  <text x="52" y="448" font-family="'Malgun Gothic', sans-serif" font-size="13" fill="#e2e8f0">1) 비무장 민간인/항복한 경비원을 무차별 사살하면 범죄 프로파일이 '사이코(Psycho)'로 기울어 굿엔딩이 막힐 수 있습니다.</text>
+  <text x="52" y="470" font-family="'Malgun Gothic', sans-serif" font-size="13" fill="#e2e8f0">2) 미션 완료 후 수령한 몫($120,000)은 현금으로 들고 다니지 말고 휴대폰 [벅미 → 가족 저축]으로 일부 이상 안전하게 분산 예치하세요.</text>
+</svg>

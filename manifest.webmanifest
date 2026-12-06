@@ -1,0 +1,15 @@
+{
+  "name": "GTA 6 해피엔딩 핵심 공략",
+  "short_name": "GTA6 공략",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#090b16",
+  "theme_color": "#ff2e93",
+  "icons": [
+    {
+      "src": "./assets/maps/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

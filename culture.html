@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem('color-scheme');
+      if (saved) document.querySelector('meta[name="color-scheme"]').content = saved;
+    } catch {}
+  </script>
+  <title>한국인을 위한 미국 문화·앱·패러디 해설 — GTA 6 공략</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/maps/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body data-page="culture">
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <a class="brand-link" href="./index.html">
+        <span class="brand-badge">GTA VI</span>
+        <span>해피엔딩 공략</span>
+      </a>
+      <nav class="desktop-nav" aria-label="주 메뉴">
+        <a href="./index.html">대문</a>
+        <a href="./walkthrough.html">메인·사이드 공략</a>
+        <a href="./tips.html">무스포 팁·금고</a>
+        <a href="./culture.html" aria-current="page">미국 문화 해설</a>
+        <a href="./endings.html">엔딩 분기</a>
+      </nav>
+      <div class="top-actions">
+        <button type="button" id="open-settings-btn" class="icon-btn">⚙️ 설정·백업</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="progress-panel" aria-labelledby="culture-hero-title">
+      <div class="tag-row">
+        <span class="tag tag-side">미국 현실 문화 해설</span>
+        <span class="tag tag-main">게임 시스템 연계 가이드</span>
+      </div>
+      <h1 id="culture-hero-title" class="hero-title">벅미 · 스냅매틱 · 잡지 · 플로리다 문화 해설집</h1>
+      <p style="font-size:0.9rem;color:var(--text-muted)">
+        미국 문화와 풍자를 모르면 놓치기 쉬운 스마트폰 앱, 잡지 스캔, 전자발찌 설정, 지역·브랜드 패러디를 한국 유저 눈높이로 정리했습니다.
+      </p>
+    </section>
+
+    <section aria-labelledby="culture-apps-heading">
+      <div class="section-head">
+        <h2 id="culture-apps-heading">📱 인게임 스마트폰 앱 현실 모델 &amp; 활용법</h2>
+      </div>
+      <div class="grid-host">
+        <div id="culture-apps-grid" class="card-grid"></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="culture-media-heading">
+      <div class="section-head">
+        <h2 id="culture-media-heading">📰 인게임 잡지 · 가석방 전자발찌 · 미국 사회 풍자</h2>
+      </div>
+      <div class="grid-host">
+        <div id="culture-media-grid" class="card-grid three-col"></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="culture-regions-heading">
+      <div class="section-head">
+        <h2 id="culture-regions-heading">🌴 레오니다 주 지역별 실제 미국 모델 &amp; 밈</h2>
+      </div>
+      <div class="grid-host">
+        <div id="culture-regions-grid" class="card-grid"></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="culture-brands-heading">
+      <div class="section-head">
+        <h2 id="culture-brands-heading">🍔 작중 패러디 브랜드 대조표</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">게임 내 브랜드</th>
+              <th scope="col">실제 미국 기업/상표</th>
+              <th scope="col">풍자 포인트</th>
+            </tr>
+          </thead>
+          <tbody id="culture-brands-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>GTA 6 미국 문화 · 패러디 해설 자료</span>
+    <a href="./walkthrough.html">메인 미션 공략 보러가기 →</a>
+  </footer>
+
+  <nav class="mobile-nav" aria-label="모바일 하단 메뉴">
+    <ul>
+      <li><a href="./index.html"><span class="nav-ico" aria-hidden="true">🏠</span><span>대문</span></a></li>
+      <li><a href="./walkthrough.html"><span class="nav-ico" aria-hidden="true">🎯</span><span>공략</span></a></li>
+      <li><a href="./tips.html"><span class="nav-ico" aria-hidden="true">🔑</span><span>팁·금고</span></a></li>
+      <li><a href="./culture.html" aria-current="page"><span class="nav-ico" aria-hidden="true">🇺🇸</span><span>문화해설</span></a></li>
+      <li><a href="./endings.html"><span class="nav-ico" aria-hidden="true">🏁</span><span>엔딩</span></a></li>
+    </ul>
+  </nav>
+
+  <dialog id="settings-dialog" class="app-dialog" closedby="any" aria-labelledby="settings-dialog-title">
+    <div class="dialog-header">
+      <h1 id="settings-dialog-title">⚙️ 화면 테마 &amp; 진행도 백업</h1>
+      <form method="dialog">
+        <button type="submit" class="icon-btn" autofocus>닫기 ✕</button>
+      </form>
+    </div>
+    <div class="dialog-body">
+      <div>
+        <h2 style="font-size:0.95rem;margin-bottom:0.45rem">화면 테마 설정</h2>
+        <div class="theme-options">
+          <button type="button" class="theme-btn" data-theme-choice="system" aria-pressed="true">시스템 설정</button>
+          <button type="button" class="theme-btn" data-theme-choice="dark" aria-pressed="false">다크 모드</button>
+          <button type="button" class="theme-btn" data-theme-choice="light" aria-pressed="false">라이트 모드</button>
+        </div>
+      </div>
+      <div style="border-top:1px solid var(--border-subtle);padding-top:0.85rem">
+        <h2 style="font-size:0.95rem;margin-bottom:0.45rem">진행도 백업·복원</h2>
+        <div class="cta-row">
+          <button type="button" id="export-progress-btn" class="btn-secondary">📤 백업 다운로드</button>
+          <label class="btn-secondary" style="cursor:pointer">
+            📥 백업 불러오기
+            <input type="file" id="import-progress-input" accept="application/json" class="visually-hidden">
+          </label>
+          <button type="button" id="reset-progress-btn" class="icon-btn" style="color:var(--accent-red)">초기화</button>
+        </div>
+        <p id="import-status" style="font-size:0.84rem;color:var(--accent-green);margin-top:0.4rem"></p>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="./data/culture.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
