@@ -10,7 +10,7 @@
       if (saved) document.querySelector('meta[name="color-scheme"]').content = saved;
     } catch {}
   </script>
-  <title>돈벌이 · 무기 수집 · 비살상 잠입 · PS5 실전 팁 — GTA 6 공략</title>
+  <title>PS5 전체 조작표 · 필수 설정 · 돈벌이 · 무기 · 잠입 백과 — GTA 6 공략</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./assets/maps/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./css/style.css">
@@ -25,7 +25,7 @@
       <nav class="desktop-nav" aria-label="주 메뉴">
         <a href="./index.html">대문</a>
         <a href="./walkthrough.html">메인·사이드 공략</a>
-        <a href="./tips.html" aria-current="page">무스포 팁·금고</a>
+        <a href="./tips.html" aria-current="page">무스포 팁·조작</a>
         <a href="./culture.html">미국 문화 해설</a>
         <a href="./endings.html">엔딩 분기</a>
       </nav>
@@ -38,23 +38,23 @@
   <main>
     <section class="progress-panel" aria-labelledby="tips-hero-title">
       <div class="tag-row">
-        <span class="tag tag-happy">스토리 스포일러 ZERO</span>
-        <span class="tag tag-main">$200만 최단 돈벌이 · 0티어 무기</span>
-        <span class="tag tag-side">PS5 비살상·잠입 고수 조작</span>
+        <span class="tag tag-happy">2026.12 최신 반영 · 스포일러 ZERO</span>
+        <span class="tag tag-main">PS5 전체 조작표 37종 · 필수 설정</span>
+        <span class="tag tag-side">영구 버프 6종 · 고정 비번 21곳</span>
       </div>
-      <h1 id="tips-hero-title" class="hero-title">돈벌이 · 무기 수집 · 비살상 잠입 · PS5 실전 팁 백과</h1>
-      <p id="tips-intro-note" style="font-size:0.9rem;color:var(--text-muted)"></p>
+      <h1 id="tips-hero-title" class="hero-title">PS5 듀얼센스 조작법 &amp; 실전 공략 팁 완전판 (v4.0)</h1>
+      <p id="tips-intro-note" class="muted-note"></p>
     </section>
 
     <search>
       <form id="tips-search-form" class="filter-bar">
         <div class="search-row">
-          <label for="tips-search-input" class="visually-hidden">돈벌이, 무기, 잠입, 비살상, 금고 팁 검색</label>
+          <label for="tips-search-input" class="visually-hidden">조작법, 설정, 돈벌이, 무기, 잠입, 금고 검색</label>
           <input
             type="search"
             id="tips-search-input"
             class="search-input"
-            placeholder="팁 검색 (예: 200만, 은행, 소음기, 니퍼, 포커스, 무장해제, 트렁크, 0300)"
+            placeholder="검색 (예: 숄더, 좀빅스, 시동, 데드존, 200만, 에메루스, UFO, 0420, 5800)"
           >
           <button type="submit" class="btn-secondary">검색</button>
         </div>
@@ -62,77 +62,98 @@
       </form>
     </search>
 
-    <!-- 1. 돈 버는 법 -->
-    <section data-tip-section="money" aria-labelledby="money-heading">
+    <!-- 1. PS5 시작 직후 필수 최적화 설정 -->
+    <section data-tip-section="settings" aria-labelledby="settings-heading">
       <div class="section-head">
-        <h2 id="money-heading">💰 돈을 가장 많이·빨리 버는 법 ($2,000,000 가족 저축 로드맵)</h2>
-        <span class="section-note">초반 무전투 $2만 → Ch.3 보석·슈퍼카 → Ch.4 대형 은행 5분 $6.5만~$20.5만</span>
+        <h2 id="settings-heading">⚙️ 시작하자마자 꼭 바꿔야 할 PS5 필수 최적화 설정</h2>
+        <span class="section-note">이동 속도 달리기 · 30 FPS 멀미 제거 · 데드존/감도 · HDR 보정</span>
       </div>
       <div class="grid-host">
-        <div id="money-methods-grid" class="card-grid"></div>
-      </div>
-      <div class="grid-host" style="margin-top:0.85rem">
-        <div id="money-rules-grid" class="card-grid"></div>
+        <div id="ps5-settings-grid" class="card-grid"></div>
       </div>
     </section>
 
-    <!-- 2. 무기 수집, 등급, 추천 무기 -->
-    <section data-tip-section="weapons" aria-labelledby="weapons-heading">
+    <!-- 2. PS5 듀얼센스 전체 조작표 & 숨겨진 단축키 -->
+    <section data-tip-section="keymap" aria-labelledby="keymap-heading">
       <div class="section-head">
-        <h2 id="weapons-heading">🔫 무기 시스템(파랑·흰색·황금) &amp; 무료 0티어 추천 무기 수집처</h2>
-        <span class="section-note">휴대 제한(보조 2 · 주무기 2) · 황금 유니크 130종 영구 해금</span>
+        <h2 id="keymap-heading">🎮 PS5 듀얼센스 전체 조작표 &amp; 게임이 안 알려주는 숨은 단축키</h2>
+        <span class="section-note">도보 · 전투/회복 · 차량/보트/항공기 · 동료 지휘 (🔥 표시 = 필수 숨은 조작)</span>
+      </div>
+      <div id="control-tables-host" class="stack-md"></div>
+    </section>
+
+    <!-- 3. 생존 · 회복 · 방탄복 · 동료 지휘 · 상점 털이 전술 -->
+    <section data-tip-section="survival" aria-labelledby="survival-heading">
+      <div class="section-head">
+        <h2 id="survival-heading">💊 생존 · 회복(좀빅스/주황 하트) · 방탄복 · 상점 털이 &amp; 트렁크 전술</h2>
+        <span class="section-note">오버힐 음식 활용 · 파트너 더플백 4가방 · 골목 2차 차량 변장 세탁</span>
       </div>
       <div class="grid-host">
-        <div id="weapon-system-grid" class="card-grid three-col"></div>
-      </div>
-      <div class="section-head" style="margin-top:1rem">
-        <h3>⭐ 진행이 쾌적해지는 무료 0티어 추천 무기 &amp; 획득 방법</h3>
-      </div>
-      <div class="grid-host">
-        <div id="recommended-weapons-grid" class="card-grid"></div>
+        <div id="survival-robbery-grid" class="card-grid"></div>
       </div>
     </section>
 
-    <!-- 3. 비살상 · 잠입 · 포커스 · PS5 고급 전투 조작 -->
+    <!-- 4. 비살상 · 잠입 · 포커스 무장해제 · 근접 제압 -->
     <section data-tip-section="stealth" aria-labelledby="stealth-heading">
       <div class="section-head">
-        <h2 id="stealth-heading">🥷 비살상 · 잠입 · 포커스 무장해제 · 듀얼센스 고수 조작법</h2>
-        <span class="section-note">프로페셔널 성향(해피엔딩) 유지와 경찰 수배 차단의 핵심 기술</span>
+        <h2 id="stealth-heading">🥷 비살상 · 잠입 · 포커스 무장해제 · 근접 제압 고수 기술</h2>
+        <span class="section-note">프로페셔널 성향(해피엔딩) 유지와 경찰 수배 차단의 핵심</span>
       </div>
       <div class="grid-host">
         <div id="stealth-tips-grid" class="card-grid"></div>
       </div>
     </section>
 
-    <!-- 3.5 경찰 6성 수배 · 차량 등록 · 스탯 육성 -->
+    <!-- 5. 돈 버는 법 -->
+    <section data-tip-section="money" aria-labelledby="money-heading">
+      <div class="section-head">
+        <h2 id="money-heading">💰 돈을 가장 많이·빨리 버는 법 ($2,000,000 가족 저축 로드맵)</h2>
+        <span class="section-note">초반 무전투 3곳($3.5만+) → Ch.3 보석·슈퍼카 → Ch.4 대형 은행 5분 $6.5만~$20.5만</span>
+      </div>
+      <div class="grid-host">
+        <div id="money-methods-grid" class="card-grid"></div>
+      </div>
+      <div class="grid-host mt-sm">
+        <div id="money-rules-grid" class="card-grid"></div>
+      </div>
+    </section>
+
+    <!-- 6. 무기 수집, 등급, 무료 0티어 추천 무기 9종 & 무료 슈퍼카 2종 -->
+    <section data-tip-section="weapons" aria-labelledby="weapons-heading">
+      <div class="section-head">
+        <h2 id="weapons-heading">🔫 무기 시스템(파랑·흰색·황금) &amp; 무료 0티어 무기·슈퍼카 수집처</h2>
+        <span class="section-note">보조 2 · 주무기 2 제한 · 황금 유니크 130종 영구 해금 · 무료 니트로 슈퍼카 포함</span>
+      </div>
+      <div class="grid-host">
+        <div id="weapon-system-grid" class="card-grid three-col"></div>
+      </div>
+      <div class="section-head mt-md">
+        <h3>⭐ 진행이 확 쉬워지는 무료 0티어 추천 무기 &amp; 히든 슈퍼카 획득처</h3>
+      </div>
+      <div class="grid-host">
+        <div id="recommended-weapons-grid" class="card-grid"></div>
+      </div>
+    </section>
+
+    <!-- 7. 경찰 6성 수배 · 차량 등록 · 스탯 육성 & 히든 영구 버프 6종 -->
     <section data-tip-section="police" aria-labelledby="police-heading">
       <div class="section-head">
-        <h2 id="police-heading">🚓 6성 경찰 수배(BOLO) 파훼 · 차량 등록 · 스탯 &amp; 히든 영구 버프</h2>
-        <span class="section-note">증거 아이콘 세탁법 · Pay ’n’ Spray 슈퍼카 등록 · 월드 영구 버프 3종</span>
+        <h2 id="police-heading">🚓 6성 경찰 수배(BOLO) · 차량 등록 · 스탯 육성 &amp; 히든 영구 버프 6종</h2>
+        <span class="section-note">증거 아이콘 6종 세탁 · Pay ’n’ Spray 등록 · UFO/#NOFLUSHERS/버섯/지옥의 고리</span>
       </div>
       <div class="grid-host">
         <div id="police-vehicles-grid" class="card-grid"></div>
       </div>
-    </section>
-
-    <!-- 4. 기본 PS5 조작 & 시스템 생존 수칙 -->
-    <section data-tip-section="controls" aria-labelledby="ps5-controls-heading">
-      <div class="section-head">
-        <h2 id="ps5-controls-heading">🎮 PS5 듀얼센스 기본 조작 · 편의 기능 &amp; 시스템 수칙</h2>
-      </div>
-      <div class="grid-host">
-        <div id="ps5-controls-grid" class="card-grid three-col"></div>
-      </div>
-      <div class="grid-host" style="margin-top:0.85rem">
+      <div class="grid-host mt-sm">
         <div id="system-rules-grid" class="card-grid"></div>
       </div>
     </section>
 
-    <!-- 5. 챕터별 팁 · 고정 금고 · 영구 소실 한정 무기 -->
+    <!-- 8. 고정 비밀번호 21곳 · 영구 소실 한정 무기 3종 · 챕터별 요약 팁 -->
     <section data-tip-section="safes" aria-labelledby="safe-codes-heading">
       <div class="section-head">
-        <h2 id="safe-codes-heading">🔑 주요 고정 금고 비밀번호 9곳 &amp; 한정 무기 · 챕터 팁</h2>
-        <span class="section-note">일반 편의점 금고는 매 회차 랜덤(메모지·직원 협박 확인)</span>
+        <h2 id="safe-codes-heading">🔑 미션·거점 고정 금고 &amp; 문 비밀번호 21곳 총정리 (2026.12 최신)</h2>
+        <span class="section-note">일반 편의점·은행 금고는 매 회차 랜덤(메모지·직원 협박 확인)</span>
       </div>
       <div class="table-wrap">
         <table>
@@ -148,14 +169,14 @@
         </table>
       </div>
 
-      <div class="section-head" style="margin-top:1.1rem">
+      <div class="section-head mt-md">
         <h3>⚠️ 스토리 한정 영구 소실 무기 3종 (미션 중 필수 회수)</h3>
       </div>
       <div class="grid-host">
         <div id="missable-weapons-grid" class="card-grid three-col"></div>
       </div>
 
-      <div class="section-head" style="margin-top:1.1rem">
+      <div class="section-head mt-md">
         <h3>📌 챕터 1~5 구간별 무스포 요약 팁</h3>
       </div>
       <div class="grid-host">
@@ -165,7 +186,7 @@
   </main>
 
   <footer class="site-footer">
-    <span>GTA 6 PS5 실전 팁 · 돈벌이 · 무기 · 잠입 백과 (v2.1)</span>
+    <span>GTA 6 PS5 조작법 &amp; 실전 공략 팁 백과 (v4.0 · 2026.12.08 기준)</span>
     <a href="./walkthrough.html">메인 미션 상세 공략으로 돌아가기 →</a>
   </footer>
 
@@ -173,7 +194,7 @@
     <ul>
       <li><a href="./index.html"><span class="nav-ico" aria-hidden="true">🏠</span><span>대문</span></a></li>
       <li><a href="./walkthrough.html"><span class="nav-ico" aria-hidden="true">🎯</span><span>공략</span></a></li>
-      <li><a href="./tips.html" aria-current="page"><span class="nav-ico" aria-hidden="true">🔑</span><span>팁·금고</span></a></li>
+      <li><a href="./tips.html" aria-current="page"><span class="nav-ico" aria-hidden="true">🔑</span><span>팁·조작</span></a></li>
       <li><a href="./culture.html"><span class="nav-ico" aria-hidden="true">🇺🇸</span><span>문화해설</span></a></li>
       <li><a href="./endings.html"><span class="nav-ico" aria-hidden="true">🏁</span><span>엔딩</span></a></li>
     </ul>

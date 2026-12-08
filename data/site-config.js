@@ -3,8 +3,8 @@ window.GTA6_DATA = window.GTA6_DATA || {};
 window.GTA6_DATA.siteConfig = {
   title: 'GTA 6 (PS5 한국어판) 해피엔딩 핵심 공략',
   subtitle: 'Leonida Happy-Ending Tactical Guide',
-  version: 'v3.0',
-  lastUpdated: '2026-12-06',
+  version: 'v4.0',
+  lastUpdated: '2026-12-08',
   repoUrl: 'https://github.com/keimania/GTA6',
   liveUrl: 'https://keimania.github.io/GTA6/',
   majorGuides: [
@@ -95,6 +95,15 @@ window.GTA6_DATA.siteConfig = {
     { id: 'ms-8', when: 'Ch.5 [에이브 수수료 송금] 직전', item: '별도 슬롯 수동 저장 + 3대 조건(4/4·프로파일·$200만) 점검', benefit: '진엔딩 확정 및 전체 7대 멀티 엔딩 회수용 분기 세이브' }
   ],
   updateLogs: [
+    {
+      date: '2026-12-08',
+      version: 'v4.0',
+      notes: [
+        'PS5 조작법 & 실전 팁 백과 전면 대폭 보강: 시작 직후 필수 설정(이동 속도 달리기·30FPS 모션블러/Camera Bob·데드존·조준 곡선·HDR), 듀얼센스 전체 조작표 4종 및 숨겨진 단축키 16선(△ 2연타 시동 유지/보트 자동항해·L3+□ 뒤집힌 차 세우기·L2+←/→ 숄더스왑·□ 차문 공격·←+R↑ 차량 제어 등)',
+        '생존·회복·상점 털이 전술 신설: L1+□ 좀빅스(내성 주의)·L1+△ 아드레날린·주황 하트 오버힐 음식·방탄복 3티어·파트너 장총 전달(→+○) 및 더플백 최대 4개 운반법',
+        '2026.12 최신 공략 반영: 월드 히든 영구 스탯 업그레이드 6종(UFO·#NOFLUSHERS·버섯 환각·지옥의 고리·셜리 럼주·이구아나 사격), 무료 0티어 무기 9종 & 무료 슈퍼카 2종(에메루스 5800·황금 토로스), 고정 비밀번호 21곳(0420·2008·7700·CLEAVES/0072·5800 등) 완벽 수록'
+      ]
+    },
     {
       date: '2026-12-06',
       version: 'v3.0',

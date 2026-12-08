@@ -614,6 +614,30 @@ details.guide-accordion[open] > summary::after {
   border-top: 1px solid var(--border-subtle);
 }
 
+.accordion-body-flush {
+  padding: 0;
+  gap: 0;
+}
+
+.stack-md {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.mt-sm {
+  margin-top: 0.85rem;
+}
+
+.mt-md {
+  margin-top: 1.05rem;
+}
+
+.muted-note {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
 @media (prefers-reduced-motion: no-preference) {
   details.guide-accordion::details-content {
     interpolate-size: allow-keywords;
@@ -921,6 +945,11 @@ dialog.mission-dialog {
   background: var(--bg-surface);
 }
 
+.table-wrap-flush {
+  border: none;
+  border-radius: 0;
+}
+
 table {
   width: 100%;
   border-collapse: collapse;
@@ -950,6 +979,19 @@ th {
   background: var(--accent-gold-bg);
   color: var(--accent-gold);
   border: 1px solid var(--accent-gold);
+}
+
+.kbd-pill {
+  display: inline-block;
+  padding: 0.18rem 0.52rem;
+  border-radius: 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.82rem;
+  font-weight: 800;
+  background: var(--accent-cyan-bg);
+  color: var(--accent-cyan);
+  border: 1px solid var(--accent-cyan);
+  line-height: 1.35;
 }
 
 /* External guide link cards */

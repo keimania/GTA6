@@ -356,6 +356,64 @@
             });
           }
         }
+        for (const st of tips.ps5Settings || []) {
+          if ([st.badge, st.title, ...(st.bullets || [])].join(' ').toLowerCase().includes(q)) {
+            hits.push({
+              badge: '⚙️ PS5 설정',
+              badgeCls: 'tag-side',
+              title: st.title,
+              desc: st.bullets?.[0] || '',
+              href: './tips.html#settings-heading'
+            });
+          }
+        }
+        for (const grp of tips.controlTables || []) {
+          for (const row of grp.rows || []) {
+            if ([row.action, row.keys, row.tip].join(' ').toLowerCase().includes(q)) {
+              hits.push({
+                badge: '🎮 PS5 조작',
+                badgeCls: 'tag-main',
+                title: `${row.action} → ${row.keys}`,
+                desc: row.tip,
+                href: './tips.html#keymap-heading'
+              });
+              if (hits.length >= 14) break;
+            }
+          }
+        }
+        for (const sv of tips.survivalAndRobbery || []) {
+          if ([sv.badge, sv.title, ...(sv.bullets || [])].join(' ').toLowerCase().includes(q)) {
+            hits.push({
+              badge: `💊 ${sv.badge}`,
+              badgeCls: 'tag-happy',
+              title: sv.title,
+              desc: sv.bullets?.[0] || '',
+              href: './tips.html#survival-heading'
+            });
+          }
+        }
+        for (const st of tips.stealthAndNonLethal || []) {
+          if ([st.badge, st.title, ...(st.bullets || [])].join(' ').toLowerCase().includes(q)) {
+            hits.push({
+              badge: `🥷 ${st.badge}`,
+              badgeCls: 'tag-main',
+              title: st.title,
+              desc: st.bullets?.[0] || '',
+              href: './tips.html#stealth-heading'
+            });
+          }
+        }
+        for (const pv of tips.policeAndVehicles || []) {
+          if ([pv.badge, pv.title, ...(pv.bullets || [])].join(' ').toLowerCase().includes(q)) {
+            hits.push({
+              badge: `🚓 ${pv.badge}`,
+              badgeCls: 'tag-side',
+              title: pv.title,
+              desc: pv.bullets?.[0] || '',
+              href: './tips.html#police-heading'
+            });
+          }
+        }
       }
 
       // Search culture articles, slang, brands
@@ -848,7 +906,97 @@
         sec.hidden = activeCat !== 'all' && activeCat !== key;
       });
 
-      // 1. Money methods & rules
+      // 1. PS5 initial recommended settings
+      const settingsHost = document.getElementById('ps5-settings-grid');
+      if (settingsHost) {
+        const items = (tips.ps5Settings || []).filter((s) =>
+          matchText([s.badge, s.title, ...(s.bullets || [])])
+        );
+        settingsHost.innerHTML = items.length
+          ? items
+              .map(
+                (s) => `
+                <article class="card">
+                  <div class="tag-row"><span class="tag tag-main">${escapeHtml(s.badge)}</span></div>
+                  <h3>${escapeHtml(s.title)}</h3>
+                  <ul class="bullet-list">${(s.bullets || []).map((b) => `<li>${escapeHtml(b)}</li>`).join('')}</ul>
+                </article>`
+              )
+              .join('')
+          : '<div class="card"><p>검색어에 맞는 PS5 설정 항목이 없습니다.</p></div>';
+      }
+
+      // 2. Full PS5 DualSense control tables (collapsible native <details>, no headings inside <summary>)
+      const keymapHost = document.getElementById('control-tables-host');
+      if (keymapHost) {
+        const groups = (tips.controlTables || [])
+          .map((g) => ({
+            group: g.group,
+            rows: (g.rows || []).filter((r) => matchText([g.group, r.action, r.keys, r.tip]))
+          }))
+          .filter((g) => g.rows.length > 0);
+
+        keymapHost.innerHTML = groups.length
+          ? groups
+              .map(
+                (g) => `
+                <details class="guide-accordion" open>
+                  <summary>
+                    <span>${escapeHtml(g.group)}</span>
+                    <span class="tag tag-neutral">${g.rows.length}개 조작</span>
+                  </summary>
+                  <div class="accordion-body accordion-body-flush">
+                    <div class="table-wrap table-wrap-flush">
+                      <table>
+                        <thead>
+                          <tr>
+                            <th scope="col">동작 / 기능</th>
+                            <th scope="col">PS5 듀얼센스 입력</th>
+                            <th scope="col">실전 활용 팁</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          ${g.rows
+                            .map(
+                              (r) => `
+                              <tr>
+                                <td><strong>${escapeHtml(r.action)}</strong></td>
+                                <td><span class="kbd-pill">${escapeHtml(r.keys)}</span></td>
+                                <td>${escapeHtml(r.tip)}</td>
+                              </tr>`
+                            )
+                            .join('')}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </details>`
+              )
+              .join('')
+          : '<div class="card"><p>검색어에 맞는 PS5 조작 항목이 없습니다.</p></div>';
+      }
+
+      // 3. Survival, healing, armor, partner & store robbery
+      const survivalHost = document.getElementById('survival-robbery-grid');
+      if (survivalHost) {
+        const items = (tips.survivalAndRobbery || []).filter((s) =>
+          matchText([s.badge, s.title, ...(s.bullets || [])])
+        );
+        survivalHost.innerHTML = items.length
+          ? items
+              .map(
+                (s) => `
+                <article class="card">
+                  <div class="tag-row"><span class="tag tag-happy">${escapeHtml(s.badge)}</span></div>
+                  <h3>${escapeHtml(s.title)}</h3>
+                  <ul class="bullet-list">${(s.bullets || []).map((b) => `<li>${escapeHtml(b)}</li>`).join('')}</ul>
+                </article>`
+              )
+              .join('')
+          : '<div class="card"><p>검색어에 맞는 생존·상점 털이 팁이 없습니다.</p></div>';
+      }
+
+      // 4. Money methods & rules
       const moneyHost = document.getElementById('money-methods-grid');
       if (moneyHost) {
         const items = (tips.moneyMethods || []).filter((m) =>
@@ -963,24 +1111,7 @@
           : '<div class="card"><p>검색어에 맞는 경찰·차량·스탯 팁이 없습니다.</p></div>';
       }
 
-      // 4. PS5 controls & system rules
-      const ps5Host = document.getElementById('ps5-controls-grid');
-      if (ps5Host) {
-        const items = (tips.ps5Controls || []).filter((item) =>
-          matchText([item.badge, item.title, ...(item.bullets || [])])
-        );
-        ps5Host.innerHTML = items
-          .map(
-            (item) => `
-            <article class="card">
-              <div class="tag-row"><span class="tag tag-side">${escapeHtml(item.badge)}</span></div>
-              <h3>${escapeHtml(item.title)}</h3>
-              <ul class="bullet-list">${(item.bullets || []).map((b) => `<li>${escapeHtml(b)}</li>`).join('')}</ul>
-            </article>`
-          )
-          .join('');
-      }
-
+      // System rules
       const sysHost = document.getElementById('system-rules-grid');
       if (sysHost) {
         const items = (tips.systemRules || []).filter((r) => matchText([r.title, ...(r.bullets || [])]));
