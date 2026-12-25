@@ -414,6 +414,20 @@
             });
           }
         }
+        if (tips.cheatsGuide && Array.isArray(tips.cheatsGuide.codes)) {
+          for (const ch of tips.cheatsGuide.codes) {
+            if ([ch.name, ch.category, ch.input, ch.unlock].join(' ').toLowerCase().includes(q)) {
+              hits.push({
+                badge: `🕹️ ${ch.category}`,
+                badgeCls: 'tag-warn',
+                title: `${ch.name} (${ch.input})`,
+                desc: ch.unlock,
+                href: './tips.html#cheats-heading'
+              });
+              if (hits.length >= 15) break;
+            }
+          }
+        }
       }
 
       // Search culture articles, slang, brands
@@ -527,6 +541,39 @@
             </a>`;
         })
         .join('');
+    }
+
+    // Patch status brief (2026-12-25)
+    const patchHost = document.getElementById('patch-status-host');
+    if (patchHost && cfg.patchStatus) {
+      const ps = cfg.patchStatus;
+      patchHost.innerHTML = `
+        <div class="tag-row">
+          <span class="tag tag-happy">최신 공식: PS5 ${escapeHtml(ps.latestPs5Version)}</span>
+          <span class="tag tag-neutral">배포일: ${escapeHtml(ps.latestPatchDate)}</span>
+          <span class="tag tag-side">확인일: ${escapeHtml(ps.checkedDate)}</span>
+        </div>
+        <p style="font-size:0.9rem"><strong>📦 용량:</strong> ${escapeHtml(ps.downloadSize)}</p>
+        <p style="font-size:0.88rem;color:var(--text-muted)"><strong>🌐 멀티·PC 현황:</strong> ${escapeHtml(ps.onlineStatus)}</p>
+        <p style="font-size:0.88rem;color:var(--text-muted)"><strong>🏆 최신 이슈:</strong> ${escapeHtml(ps.awardsNote)}</p>
+        <div class="callout callout-danger">${escapeHtml(ps.fakePatchWarning)}</div>
+        <div class="grid-host">
+          <div class="card-grid three-col">
+            ${(ps.highlights || [])
+              .map(
+                (h) => `
+                <article class="card">
+                  <div class="tag-row">
+                    <span class="tag tag-main">${escapeHtml(h.version)}</span>
+                    <span class="tag tag-neutral">${escapeHtml(h.date)}</span>
+                  </div>
+                  <p style="font-size:0.85rem">${escapeHtml(h.summary)}</p>
+                </article>`
+              )
+              .join('')}
+          </div>
+        </div>
+      `;
     }
 
     // Update log
@@ -1178,6 +1225,40 @@
             </article>`
           )
           .join('');
+      }
+
+      // 6. PS5 61-Cheat guide & verified code table
+      const cheatsGuideHost = document.getElementById('cheats-guide-host');
+      if (cheatsGuideHost && tips.cheatsGuide) {
+        const cg = tips.cheatsGuide;
+        cheatsGuideHost.innerHTML = `
+          <div class="tag-row">
+            <span class="tag tag-main">총 61종 치트 (스토리 엔딩 후 해금)</span>
+            <span class="tag tag-warn">세션 한정 트로피·저장 정지</span>
+          </div>
+          <p>${escapeHtml(cg.intro)}</p>
+          <ul class="bullet-list">${(cg.howToUse || []).map((h) => `<li>${escapeHtml(h)}</li>`).join('')}</ul>
+        `;
+      }
+
+      const cheatsBody = document.getElementById('cheats-codes-tbody');
+      if (cheatsBody && tips.cheatsGuide) {
+        const items = (tips.cheatsGuide.codes || []).filter((c) =>
+          matchText([c.name, c.category, c.input, c.unlock])
+        );
+        cheatsBody.innerHTML = items.length
+          ? items
+              .map(
+                (c) => `
+                <tr>
+                  <td><strong>${escapeHtml(c.name)}</strong></td>
+                  <td><span class="tag ${c.category.includes('즉시') ? 'tag-happy' : 'tag-neutral'}">${escapeHtml(c.category)}</span></td>
+                  <td><span class="kbd-pill">${escapeHtml(c.input)}</span></td>
+                  <td>${escapeHtml(c.unlock)}</td>
+                </tr>`
+              )
+              .join('')
+          : '<tr><td colspan="4">검색어에 해당하는 치트 코드가 없습니다.</td></tr>';
       }
     }
 
