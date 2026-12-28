@@ -457,6 +457,18 @@
           }
           if (hits.length >= 18) break;
         }
+        for (const b of culture.brands || []) {
+          if ([b.game, b.real, b.desc].join(' ').toLowerCase().includes(q)) {
+            hits.push({
+              badge: '🍔 브랜드',
+              badgeCls: 'tag-neutral',
+              title: `${b.game} ↔ ${b.real}`,
+              desc: b.desc,
+              href: './culture.html#culture-brands-heading'
+            });
+          }
+          if (hits.length >= 20) break;
+        }
       }
 
       globalResults.hidden = false;

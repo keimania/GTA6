@@ -3,18 +3,18 @@ window.GTA6_DATA = window.GTA6_DATA || {};
 window.GTA6_DATA.siteConfig = {
   title: 'GTA 6 (PS5 한국어판) 해피엔딩 핵심 공략',
   subtitle: 'Leonida Happy-Ending Tactical Guide',
-  version: 'v5.0',
-  lastUpdated: '2026-12-25',
+  version: 'v5.1',
+  lastUpdated: '2026-12-29',
   repoUrl: 'https://github.com/keimania/GTA6',
   liveUrl: 'https://keimania.github.io/GTA6/',
   patchStatus: {
-    checkedDate: '2026-12-25',
+    checkedDate: '2026-12-29',
     latestPs5Version: '1.003.001 (Rockstar Title Update 930.087.001)',
     latestPatchDate: '2026-12-08',
     downloadSize: 'PS5 약 612 MB (Xbox Series X|S 1.0.3.1 약 1.77 GB)',
     onlineStatus: '싱글플레이 전용 · GTA 6 온라인 미출시 (외신 보도 기준 2027년 여름 이후 전망) · PC판 미발표',
     awardsNote: 'The Game Awards 2026 올해의 게임(GOTY) 포함 8관왕 석권 (루시아 역 Manni L. Perez 베스트 퍼포먼스 · Justice 오리지널 스코어 12/11 정식 발매)',
-    fakePatchWarning: '🚨 2026.12.25 현재 PS5 최신 공식 버전은 [1.003.001]이며, [1.004] / [1.003.002] 패치는 배포되지 않았습니다! 온라인에 도는 가짜 1.004 패치노트와 "GTA 6 PC 1.004 다운로더" 악성코드(인포스틸러)에 주의하세요. 업데이트는 반드시 PS5 메뉴 [Options > 업데이트 확인]으로만 진행하세요.',
+    fakePatchWarning: '🚨 2026.12.29 현재 PS5 최신 공식 버전은 여전히 12/8 배포된 [01.003.001 / 930.087.001]이며, 60 FPS 성능 모드 토글이나 [1.004] / [1.003.002] 패치는 배포되지 않았습니다! 12월 말 SNS에 재확산 중인 가짜 1.004·1.003.002 패치노트(12/8 패치노트 복붙)와 가짜 연말 눈(Snow) 모드·"GTA 6 PC 다운로더" 악성코드(인포스틸러)에 주의하세요. 업데이트는 반드시 PS5 메뉴 [Options > 업데이트 확인]으로만 진행하세요.',
     highlights: [
       {
         version: '1.003.001 (최신)',
@@ -136,6 +136,17 @@ window.GTA6_DATA.siteConfig = {
     { id: 'ms-8', when: 'Ch.5 [정직한 에이브] 직후 (Lucretia Law Group 진입 전)', item: '별도 영구 슬롯 수동 저장 (Proceed/Postpone 팝업 직전) + 3대 조건 점검', benefit: '진엔딩 확정 (※ 모든 14개 엔딩을 1세이브로 보려면 연인 유지 + $200만 직전 상태에서 별도 슬롯 보존! 엔딩 후 복귀 세이브는 관계도 변경 불가)' }
   ],
   updateLogs: [
+    {
+      date: '2026-12-29',
+      version: 'v5.1',
+      notes: [
+        '2026.12.29 최신 PS5 패치 현황 재확인: 공식 최신 빌드는 여전히 12/8 배포 [01.003.001 / 930.087.001](60 FPS 성능 모드 토글 미배포)이며, 재확산 중인 가짜 1.004·1.003.002 패치노트 및 가짜 연말 눈(Snow) 모드·PC 악성코드 주의보 갱신',
+        '돈벌이·무기 보강: 벨포인트 아일랜드 [플라밍고 트럭] 무복사 리스폰 파밍($3,600 반복) 및 무료 0티어 유니크 무기 4종(Guardian ES18 · Smuggler Gorse 425 · La Polilla Negra VF-G1 · Drug Mule KZ-59) 추가(총 14선)',
+        '고정 비밀번호 53곳 → 58곳 증보(44017 코튼마우스 호수 트레일러 · 4124 불법 스니커즈 · 1818 마운트 헤일스 클럽 · 3101 올림피안 렌탈 · 731997 벨포인트 난파선 개별 분리) 및 선행 0 입력·점착폭탄 지폐 손실 주의 반영',
+        'PS5 치트 코드 61종 5대 분류 안내 및 검증 입력표 11종 → 15종 확충(만취·모든 폭발 무기·소이탄·폭발 화염병 추가)',
+        '12월 말 화제 히든 이스터에그 5선(키 렌토 365일 크리스마스 하우스 & 루돌프 보트 · 거대 게 카르키노스 · 매니페스트 캐니언 낸시 도청 · 노년 도플갱어 · 마리오&루이지 모자), 미국 문화 해설 제26편(플로리다 한여름 크리스마스 vs NC 겨울 & 이거 비버=버키스 Buc-ee’s) 및 대문 통합 검색 브랜드 연동 추가'
+      ]
+    },
     {
       date: '2026-12-25',
       version: 'v5.0',

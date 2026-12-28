@@ -1,7 +1,7 @@
 window.GTA6_DATA = window.GTA6_DATA || {};
 
 window.GTA6_DATA.endings = {
-  warning: '이 페이지는 2026년 12월 25일 최신 검증 기준(PowerPyx·Push Square·Eurogamer)으로 정리된 후반부 분기 구조와 엔딩 스포일러를 포함합니다. 스포일러 없이 진엔딩만 보고 싶다면 [메인 공략] 페이지의 ❤️ 표시만 따라가세요!',
+  warning: '이 페이지는 2026년 12월 29일 최신 검증 기준(PowerPyx·Push Square·Eurogamer)으로 정리된 후반부 분기 구조와 엔딩 스포일러를 포함합니다. 스포일러 없이 진엔딩만 보고 싶다면 [메인 공략] 페이지의 ❤️ 표시만 따라가세요!',
   savePointGuide: {
     mission: 'Ch.5 [정직한 에이브 (Honest Abe)] $150,000 송금 완료 → 다운타운 [Lucretia Law Group] 진입 팝업 직전',
     reason: '에이브 사무실 입구에서 [진행(Proceed) / 보류(Postpone)] 포인트 오브 노 리턴 팝업이 뜹니다. [진행]을 누르면 [보호 구금] → [여정의 끝]까지 자유 탐험 없이 연속 실행되며, GTA 6에는 임무 다시하기(Replay)가 없습니다. 특히 엔딩 후 자동 복귀 세이브에서는 관계도(Relationship)가 고정되어 변경할 수 없으므로, 모든 14가지 엔딩을 한 회차에서 보고 싶다면 [연인 유지 + 가족 저축 $200만 미만(근접치)] 상태로 이 지점에 절대 덮어쓰지 않을 수동 저장을 만들어 두세요!'
