@@ -307,7 +307,7 @@
 
       // Search missions
       for (const m of missions) {
-        const text = [m.koTitle, m.enTitle, m.region, m.happyEndingNote, m.missableNote, m.safeCode, m.reward, ...(m.summaryBullets || []), ...(m.steps || [])].join(' ').toLowerCase();
+        const text = [m.koTitle, m.enTitle, m.region, m.happyEndingNote, m.missableNote, m.safeCode, m.reward, ...(m.summaryBullets || []), ...(m.steps || []), ...(m.stuckTips || [])].join(' ').toLowerCase();
         if (text.includes(q)) {
           hits.push({
             badge: m.type === 'side' ? '★ 추천 사이드' : `메인 ${m.order}`,
@@ -414,6 +414,28 @@
             });
           }
         }
+        for (const sr of tips.systemRules || []) {
+          if ([sr.title, ...(sr.bullets || [])].join(' ').toLowerCase().includes(q)) {
+            hits.push({
+              badge: '🚨 핵심 수칙',
+              badgeCls: 'tag-bad',
+              title: sr.title,
+              desc: sr.bullets?.[0] || '',
+              href: './tips.html#system-rules-grid'
+            });
+          }
+        }
+        for (const ct of tips.chapterTips || []) {
+          if ([ct.chapter, ...(ct.bullets || [])].join(' ').toLowerCase().includes(q)) {
+            hits.push({
+              badge: `📌 ${ct.chapter}`,
+              badgeCls: 'tag-side',
+              title: `${ct.chapter} 무스포 팁`,
+              desc: ct.bullets?.[0] || '',
+              href: './tips.html#chapter-tips-grid'
+            });
+          }
+        }
         if (tips.cheatsGuide && Array.isArray(tips.cheatsGuide.codes)) {
           for (const ch of tips.cheatsGuide.codes) {
             if ([ch.name, ch.category, ch.input, ch.unlock].join(' ').toLowerCase().includes(q)) {
@@ -424,7 +446,7 @@
                 desc: ch.unlock,
                 href: './tips.html#cheats-heading'
               });
-              if (hits.length >= 15) break;
+              if (hits.length >= 16) break;
             }
           }
         }
@@ -555,7 +577,7 @@
         .join('');
     }
 
-    // Patch status brief (2026-12-25)
+    // Patch status brief (2026-12-31)
     const patchHost = document.getElementById('patch-status-host');
     if (patchHost && cfg.patchStatus) {
       const ps = cfg.patchStatus;
@@ -934,7 +956,9 @@
     if (introEl) introEl.textContent = tips.introNote || '';
 
     const chipsHost = document.getElementById('tips-category-chips');
+    const cheatChipsHost = document.getElementById('cheats-category-chips');
     let activeCat = 'all';
+    let activeCheatGroup = 'all';
     let query = '';
 
     if (chipsHost && Array.isArray(tips.categories)) {
@@ -949,6 +973,25 @@
         btn.addEventListener('click', () => {
           activeCat = btn.dataset.tipsCat;
           chipsHost.querySelectorAll('[data-tips-cat]').forEach((b) => {
+            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+          });
+          renderFiltered();
+        });
+      });
+    }
+
+    if (cheatChipsHost && Array.isArray(tips.cheatsGuide?.groups)) {
+      cheatChipsHost.innerHTML = tips.cheatsGuide.groups
+        .map(
+          (g, i) =>
+            `<button type="button" class="chip-btn" data-cheat-group="${escapeHtml(g.id)}" aria-pressed="${i === 0 ? 'true' : 'false'}">${escapeHtml(g.label)}</button>`
+        )
+        .join('');
+
+      cheatChipsHost.querySelectorAll('[data-cheat-group]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCheatGroup = btn.dataset.cheatGroup;
+          cheatChipsHost.querySelectorAll('[data-cheat-group]').forEach((b) => {
             b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
           });
           renderFiltered();
@@ -1245,7 +1288,7 @@
         const cg = tips.cheatsGuide;
         cheatsGuideHost.innerHTML = `
           <div class="tag-row">
-            <span class="tag tag-main">총 61종 치트 (스토리 엔딩 후 해금)</span>
+            <span class="tag tag-main">총 ${(cg.codes || []).length}종 전체 수록 (스토리 엔딩 후 해금)</span>
             <span class="tag tag-warn">세션 한정 트로피·저장 정지</span>
           </div>
           <p>${escapeHtml(cg.intro)}</p>
@@ -1254,23 +1297,30 @@
       }
 
       const cheatsBody = document.getElementById('cheats-codes-tbody');
+      const cheatsCountNote = document.getElementById('cheats-count-note');
       if (cheatsBody && tips.cheatsGuide) {
-        const items = (tips.cheatsGuide.codes || []).filter((c) =>
-          matchText([c.name, c.category, c.input, c.unlock])
-        );
+        const allCodes = tips.cheatsGuide.codes || [];
+        const items = allCodes.filter((c) => {
+          if (activeCheatGroup === 'instant' && !c.instant) return false;
+          if (activeCheatGroup !== 'all' && activeCheatGroup !== 'instant' && c.group !== activeCheatGroup) return false;
+          return matchText([c.name, c.category, c.input, c.unlock]);
+        });
+        if (cheatsCountNote) {
+          cheatsCountNote.textContent = `표시 중: ${items.length} / ${allCodes.length}종 · 스마트폰(↑) + L1·R1 홀드 + 방향키 입력`;
+        }
         cheatsBody.innerHTML = items.length
           ? items
               .map(
                 (c) => `
                 <tr>
                   <td><strong>${escapeHtml(c.name)}</strong></td>
-                  <td><span class="tag ${c.category.includes('즉시') ? 'tag-happy' : 'tag-neutral'}">${escapeHtml(c.category)}</span></td>
+                  <td><span class="tag ${c.instant ? 'tag-happy' : c.group === 'vehicle' ? 'tag-main' : c.group === 'filter' ? 'tag-side' : 'tag-neutral'}">${escapeHtml(c.category)}</span></td>
                   <td><span class="kbd-pill">${escapeHtml(c.input)}</span></td>
                   <td>${escapeHtml(c.unlock)}</td>
                 </tr>`
               )
               .join('')
-          : '<tr><td colspan="4">검색어에 해당하는 치트 코드가 없습니다.</td></tr>';
+          : '<tr><td colspan="4">검색어 또는 선택한 분류에 해당하는 치트 코드가 없습니다.</td></tr>';
       }
     }
 

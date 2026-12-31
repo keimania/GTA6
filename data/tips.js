@@ -1,7 +1,7 @@
 window.GTA6_DATA = window.GTA6_DATA || {};
 
 window.GTA6_DATA.tips = {
-  introNote: '2026년 12월 29일(PS5 최신 패치 1.003.001 / 930.087.001) 국내 인벤·해외 PowerPyx·Push Square·IGN·Eurogamer·Tracker.gg 최신 검증 기준으로 전면 현행화된 PS5 실전 백과입니다. 시작 직후 필수 설정, 듀얼센스 전체 조작표 41종(관계도 단축키 포함), 회복·상점 털이(1.003.000 위협 쿨타임 삭제 반영), 무복사 파밍·Ch.1 비상금 $5,000 회수, 무료 0티어 무기·슈퍼카 14선, 히든 영구 스탯 업그레이드 12종·12월 말 화제 히든 이스터에그 5선, 고정 금고·문·차고 비밀번호 58곳, PS5 치트 코드 61종(핵심 입력표 15종)까지 스포일러 없이 완벽 정리했습니다.',
+  introNote: '2026년 12월 31일(PS5 최신 패치 1.003.001 / 930.087.001) 국내 인벤·해외 PowerPyx·Push Square·IGN·Eurogamer·Tracker.gg 최신 검증 기준으로 전면 현행화된 PS5 실전 백과입니다. 시작 직후 필수 설정(12/26 비네팅 완화 데이터마이닝 포함), 듀얼센스 전체 조작표 42종(12/30 관계도 Check In 단축키 포함), Ch.4 라울 전화 진행 막힘 해결책, 무복사 파밍·Ch.1 비상금 $5,000 회수, 무료 0티어 무기·슈퍼카 14선, 히든 영구 버프 12종·12월 말 히든 이스터에그 5선, 고정 비밀번호 58곳, PS5 치트 코드 전체 61종까지 스포일러 없이 완벽 정리했습니다.',
   categories: [
     { id: 'all', label: '전체 보기' },
     { id: 'settings', label: '⚙️ PS5 필수 초기 설정' },
@@ -12,10 +12,10 @@ window.GTA6_DATA.tips = {
     { id: 'weapons', label: '🔫 무료 0티어 무기·슈퍼카' },
     { id: 'police', label: '🚓 6성 수배·스탯·영구버프 12종' },
     { id: 'safes', label: '🔑 고정 비번 58곳·챕터팁' },
-    { id: 'cheats', label: '🕹️ PS5 치트 61종 가이드' }
+    { id: 'cheats', label: '🕹️ PS5 치트 전체 61종' }
   ],
 
-  // 1. 시작하자마자 바꿔야 할 PS5 추천 설정 (2026.12.25 최신)
+  // 1. 시작하자마자 바꿔야 할 PS5 추천 설정 (2026.12.31 최신)
   ps5Settings: [
     {
       title: '1순위: 이동 속도 기본값을 [달리기]로 변경 (인벤 강추!)',
@@ -30,9 +30,9 @@ window.GTA6_DATA.tips = {
       title: '30 FPS 멀미·잔상 제거 디스플레이 & 카메라 세팅 (PS5 / PS5 Pro)',
       badge: '화질·멀미 방지',
       bullets: [
-        '프레임 현황(12/25 최신): 공식 콘솔판은 성능/품질 토글 없이 4K / 30 FPS 고정(PS5 Pro는 PSSR+향상된 레이트레이싱 그림자)입니다. PS5 본체 [화면 및 비디오 > VRR: 자동 / 120Hz 출력: 자동] + TV [게임 모드]를 켜서 프레임 페이싱과 입력 지연을 줄이세요.',
+        '프레임 현황(12/31 최신): 공식 콘솔판은 성능/품질 토글 없이 4K / 30 FPS 고정(PS5 Pro는 PSSR+향상된 레이트레이싱 그림자)입니다. PS5 본체 [화면 및 비디오 > VRR: 자동 / 120Hz 출력: 자동] + TV [게임 모드]를 켜서 프레임 페이싱과 입력 지연을 줄이세요.',
         '모션 블러 강도(Motion Blur): [0 또는 낮음] — 30 FPS 화면 회전 시 뭉개짐이 극적으로 사라집니다.',
-        '카메라 흔들림(Camera Shake): [끄기] / 보행 카메라 바빙(Camera Bob): 기본 10 → [3~5]로 축소 / 헬멧 자동 착용: [켜기].',
+        '카메라 흔들림(Camera Shake): [끄기] / 보행 카메라 바빙(Camera Bob): 기본 10 → [3~5]로 축소 / 헬멧 자동 착용: [켜기]. (※ 12/26 Tex2 데이터마이닝으로 화면 가장자리 어두움을 줄이는 미공개 [Reduce Vignetting] 설정 코드도 발견되었으며, 현재 콘솔 메뉴에는 아직 미개방 상태로 향후 서버 튜너블·차기 패치 활성화 예정)',
         'HDR 재보정 필수: 기본 HDR은 암부 뭉개짐(Black Crush)이 있어 어두운 실내나 잡지가 너무 깜깜합니다. 게임 내 HDR 블록을 직접 보정하세요.'
       ]
     },
@@ -56,7 +56,7 @@ window.GTA6_DATA.tips = {
     }
   ],
 
-  // 2. PS5 듀얼센스 전체 조작 완전 일람표 & 숨겨진 단축키 (41종)
+  // 2. PS5 듀얼센스 전체 조작 완전 일람표 & 숨겨진 단축키 (42종)
   controlTables: [
     {
       group: '① 도보 & 탐험 기본·숨은 조작',
@@ -113,6 +113,7 @@ window.GTA6_DATA.tips = {
         { action: '❤️ 나란히 걸으며 손잡기 (관계도 상승)', keys: '파트너 옆에서 걸으며 R2 길게', tip: '4시간 누적 시 황금시간대 필터 치트도 해금!' },
         { action: '❤️ 파트너 애정 표현 (관계도 +하트)', keys: '파트너에게 L2 조준 → 하트 뜰 때 □', tip: '제이슨·루시아 양쪽 모두 주도해야 4/4 빠르게 유지!' },
         { action: '❤️ 동승 중 대화 시작 / 클럽 밀착 춤', keys: '함께 이동 중 ↑ 홀드 / 클럽 춤 R2 홀드 + □', tip: '화면 우측 [+분홍/불타는 하트] 알림으로 상승 확인' },
+        { action: '❤️ Check In 안부 연락 (관계도 하락 리셋! 🆕)', keys: '파트너 초상화 파란 아이콘 시 → 홀드 + △ (또는 WhatUp)', tip: '12/30 너프 대응! 야외 단독 15분마다 하락 리셋 (은신처 분리 시 타이머 정지)' },
         { action: '동료 위치 지시 (대기 / 엄호 / 추종)', keys: '방향키 → 컨텍스트 명령', tip: '밖에서 도주차 대기 또는 별도 차량 호위 컨보이' },
         { action: '택시 / 라이드미 $100 즉시 이동', keys: '탑승 후 기사에게 L2 조준 + △ 길게', tip: '미탐험 지역까지 1초 컷 빠른 이동' },
         { action: '비무장 가운데 손가락 도발', keys: '도보 L2 + R1 / 운전 중 R1 (비무장)', tip: 'NPC 고유 반응 트리거' },
@@ -426,7 +427,7 @@ window.GTA6_DATA.tips = {
       ]
     },
     {
-      title: '🌟 월드 히든 영구 스탯 업그레이드 12종 완전판 (12/25 검증 · 양쪽 캐릭터 동시 적용!)',
+      title: '🌟 월드 히든 영구 스탯 업그레이드 12종 완전판 (12/31 검증 · 양쪽 캐릭터 동시 적용!)',
       badge: '히든 영구 버프 12종',
       bullets: [
         '① [전 스탯 +3: 체력·스태미나·포커스 동시 영구 상승] 외계인 납치 / UFO: Ch.2 이후 심야, 포트 겔혼/스탈렛 모텔 외곽 밤하늘 보는 NPC(Bump) 대화 후 비포장 숲길 비상등 깜빡이는 빈 차 → 바닥 옷가지 따라 UFO 조우 → 수면 꿈 → 사우스포인트 비행장 라디오 타워 지하 돌파!',
@@ -446,7 +447,7 @@ window.GTA6_DATA.tips = {
       title: '🎄 12월 말 화제 히든 이스터에그 & 비밀 조우 5선 (무스포 탐색 가이드)',
       badge: '12월 말 히든 5선',
       bullets: [
-        '① 키 렌토 365일 크리스마스 하우스 & 순록 보트(Nagasaki Rudolph Tao): 키 렌토 서쪽 Sunset Dr(플리카 은행 뒤) 주택은 1년 내내 크리스마스 전구·눈사람·캐롤이 켜져 있으며, 산타 푸들을 쓰다듬거나 선착장의 루돌프 뿔·전구 스피드보트를 탈취할 수 있습니다.',
+        '① 키 렌토 365일 크리스마스 하우스 & 수집 3종: 키 렌토 Sunset Dr(제이슨 집 남서쪽 약 800m, 배저 R&D 타워·플리카 은행 뒤) 주택은 야간에 크리스마스 전구·산타 썰매·캐롤이 켜집니다. ① 집 WAiNK 스캔(기이함) ② 선착장 [Nagasaki Rudolph Tao] 루돌프 보트 WAiNK 스캔(스탠드아웃 차량) ③ 뒷마당 [Festive Poodle] 도감 연구/쓰다듬기 3종을 한 번에 챙기세요!',
         '② 거대 돌연변이 게 [카르키노스(Karkinos)] 추격전: 펠리컨 밸리 폐기 연구기지(PC 암호 CLEAVES · 금고 0072) 기믹을 푼 뒤, 코튼마우스 호수 서쪽 웻맨 베이(Wetman Bay) 작은 섬으로 가면 거대 돌연변이 게 보스와 조우해 고유 보상을 얻습니다.',
         '③ 매니페스트 캐니언 [낸시(Nancy)] 도청 전화 미스터리: 송신탑 단지의 잠긴 관리 오두막 문을 경고에도 계속 열려고 시도하면 정체불명의 ‘낸시’가 제이슨의 과거 군·민간경비 경력을 언급하며 위협 전화를 걸어옵니다. 이후 재방문 시 오두막 내부 감시 PC 열람 가능!',
         '④ 포트 겔혼 [노년의 제이슨 & 루시아] 도플갱어 랜덤 조우: 포트 겔혼 Eager Beaver 주유소 인근에서 늙은 모습의 주인공 도플갱어가 차창을 두드리며 “우리 얼굴을 훔쳤다”고 소란을 피우는 기괴한 히든 인카운터가 발생합니다.',
@@ -455,22 +456,23 @@ window.GTA6_DATA.tips = {
     }
   ],
 
-  // 8. 시스템 생존 수칙 & 챕터별 요약 팁 & 고정 비밀번호 45곳 & 한정 무기 3종
+  // 8. 시스템 생존 수칙 & 챕터별 요약 팁 & 고정 비밀번호 58곳 & 한정 무기 3종
   systemRules: [
     {
       title: '🚨 임무 다시하기(Replay) 없음 — 15개 수동 저장 슬롯 적극 활용',
       level: 'critical',
       bullets: [
         'GTA 6에는 전작의 임무 다시하기/금메달 메뉴가 없습니다(수동 저장 15슬롯 + 자동 저장 1슬롯 제공).',
-        '필수 수동 저장 5지점: ① Ch.1 [추스르기/관광 사기] 전 ② Ch.2 [체크아웃] 전 ③ Ch.3 [카르텔 습격] 전 ④ Ch.4 [석양] 전 ⑤ Ch.5 [정직한 에이브] 직후(Lucretia Law Group 진입 팝업 전)!'
+        '필수 수동 저장 5지점: ① Ch.1 [추스르기/관광 사기] 전 ② Ch.2 [체크아웃] 전 ③ Ch.3 [카르텔 습격] 전 ④ Ch.4 [포토/슛] 및 [석양] 전 ⑤ Ch.5 [정직한 에이브] 직후(Lucretia Law Group 진입 팝업 전)!'
       ]
     },
     {
-      title: '다음 메인 미션이 지도에 안 뜰 때 & 1.003.001 최신 패치 확인',
-      level: 'info',
+      title: '🚨 Ch.4 [라울 전화 안 옴(72%)] & 미션 미표시 완전 해결책 (12/28 검증)',
+      level: 'critical',
       bullets: [
-        '지도에서 [방향키 우측(→)]을 눌러 분홍색 책 아이콘 [스토리(Story)] 목록을 열면 전화 대기·은신처 휴식·시간대 조건을 즉시 확인할 수 있습니다.',
-        '만약 Ch.3 [카르텔 습격] 폭약 가방 증발, Ch.4 [파워 플레이] 촬영 불가, Ch.4 [기내식 완비] 크래시가 발생한다면 PS5 메뉴 [Options > 업데이트 확인]으로 최신 1.003.001 패치가 설치되어 있는지 확인하세요!'
+        '지도에서 [방향키 우측(→)]을 눌러 분홍색 책 아이콘 [스토리(Story)] 목록을 여세요! 특히 Ch.4 [파티 하드] 이후 지도에 절대 안 뜨는 [BuckMe > 결제 요청 > 에이브 수임료 $75,000(Lucretia Law Group)]을 반드시 [체크 계좌(Checking)]에서 결제해야 합니다(가족 저축 결제 불가 · 가능하면 루시아로 결제).',
+        '숨겨진 Ch.4 선행 4종 추가 확인: ① 야스마니 보석상 3곳(Casa de Empeño · Richardson · Donovan) + 보석 매각 ② 로레나 송금 $5,000 × 2회(루시아 BuckMe) ③ [South Leonida Real Estate](루시아 전용, 햄릿 미아 사무실 문 쪽지 확인!) ④ 랜디 [Clonin’ Keys, Makin’ Gs](Zorrusso).',
+        '전부 완료했는데도 라울 전화가 안 오면(1.003.001 미수정 버그): 제이슨과 분리 후 루시아 단독 새 슬롯 저장 → 게임 종료 → PS5 완전 전원 끄기(대기모드 X) → 재부팅 후 새 세이브 로드해 Y호텔 밖에서 모든 문자·전화 응답(또는 밤에 루시아 혼자 Y호텔 엘리베이터 탑승). Ch.3 [카르텔 습격]·Ch.4 [파워 플레이]/[기내식 완비] 버그는 PS5 [1.003.001] 업데이트로 해결됩니다.'
       ]
     }
   ],
@@ -480,6 +482,7 @@ window.GTA6_DATA.tips = {
       bullets: [
         '극초반 무료 무기 3종([어쌔신 니퍼 .38 소음기], [호보 샷건], [도니 옆 라디오 타워 저격총])과 Ch.1 한정 [셜리의 부탁 2종(럼주+스쿠터)], [제이슨 집 발코니 루시아 아침 명상], [집 안 책/잡지 5권]을 꼭 챙기세요.',
         '[제조실 비용] 실험실 문 비밀번호 [0420], 브라이언 보관소 [7700], 키 렌토 파티 하우스 차고 [092319](Spiderweb Coquette)!',
+        '🎄 키 렌토 Sunset Drive 야간 [크리스마스 하우스](플리카 은행 뒤)에서 집 WAiNK 스캔 + [Nagasaki Rudolph Tao] 보트 스캔 + [Festive Poodle] 도감 3종 수집 가능!',
         '[사라진 도니] 트렁크 [도니의 H&L .38 리볼버] 회수 후, [관광 사기] 진입 전 가족 저축 한도 [$5,000] 이체 + 잔여 현금은 무기/의류에 투자(자차 Ganado 튜닝 금지!).'
       ]
     },
@@ -502,7 +505,7 @@ window.GTA6_DATA.tips = {
     {
       chapter: 'Ch.4 (오션 비치 & 공항)',
       bullets: [
-        '[득근] 이후 공항 습격 전까지는 두 사람이 공개 동행 불가합니다. 관계도 작업은 미리 해두세요.',
+        '[파티 하드] 이후 지도 미표시 [BuckMe > 결제 요청 > 에이브 수임료 $75,000](체크 계좌 결제)을 꼭 내야 [라울 전화 안 옴] 진행 막힘을 피합니다! [득근] 이후 공항 습격 전까지 동행이 제한되니 관계도 4/4는 미리 채워두세요.',
         'Ch.4 후반 카페 퀘스트 [That’s Where The Money Is…]로 [대형 은행 금고 털이(5분 $6.5만~$20.5만)]를 열어 $200만 가족 저축을 완성하세요!',
         '🚨 피날레 [제로에서 다시 시작] 폐차장 대화에서 절대 결별 선택 금지! (관계도 2단계 이하에서 결별 시 Ch.5·포스트게임 영구 Breakdown 고정)'
       ]
@@ -510,7 +513,7 @@ window.GTA6_DATA.tips = {
     {
       chapter: 'Ch.5 (최종장)',
       bullets: [
-        '[정직한 에이브] $150,000 송금 직후 다운타운 [Lucretia Law Group] 진입 팝업(Proceed/Postpone) 직전에 ① 관계도 4/4(뜨거운 동행) ② 둘 다 프로페셔널/하든드 ③ 가족 저축 $2,000,000 확인 + 수동 저장 필수!',
+        '[정직한 에이브] $150,000 송금 직후 다운타운 [Lucretia Law Group] 진입 팝업(Proceed/Postpone) 직전에 ① 관계도 4/4(뜨거운 동행 · 12/30 하락 너프 주의!) ② 둘 다 프로페셔널/하든드 ③ 가족 저축 $2,000,000 확인 + 수동 저장 필수!',
         '모든 14개 엔딩을 1세이브로 감상하려면 $200만 달성 직전 + 연인 유지 상태로 별도 영구 슬롯을 먼저 남겨두세요!'
       ]
     }
@@ -603,30 +606,94 @@ window.GTA6_DATA.tips = {
     }
   ],
 
-  // 9. PS5 치트 코드 61종 시스템 & 검증 핵심 입력표 (2026.12.25 신규!)
+  // 9. PS5 치트 코드 전체 61종 시스템 & 완전 입력표 (2026.12.31 전수 수록!)
   cheatsGuide: {
-    intro: 'GTA 6는 시리즈 최초로 [메인 스토리 엔딩 클리어 후] 치트 시스템(총 61종: 플레이어 10 · 전투/탄약 11 · 차량 소환 21 · 날씨/환경 3 · 화면 필터 16)이 해금됩니다! 전화번호 치트는 없으며, 게임 내 [Options > 진행도(Progress) > 치트(Cheats)]에서 각 챌린지 해금 조건을 확인할 수 있습니다.',
+    intro: 'GTA 6는 시리즈 최초로 [메인 스토리 엔딩 클리어 후] 치트 시스템(총 61종: 플레이어 10 · 전투 11 · 차량 소환 21 · 환경 3 · 화면 필터 16)이 해금됩니다! 전화번호 치트는 없으며, 게임 내 [Options > 진행도(Progress) > 치트(Cheats)]에서 해금 진행도를 확인할 수 있습니다.',
     howToUse: [
       '입력 방법(PS5): ① 메인 스토리 엔딩 클리어 ② 방향키 위(↑)로 스마트폰을 꺼낸 상태 유지 ③ [L1 + R1]을 동시에 꾹 누른 채 아래 방향키(D-Pad) 조합을 순서대로 입력!',
-      '해제 방법: 활성화된 치트 코드를 한 번 더 입력하면 꺼집니다.',
-      '🚨 트로피·저장 안내(중요 정정): 치트를 켜도 세이브 파일의 트로피가 영구 차단되지는 않고 [치트가 켜진 현재 플레이 세션] 동안만 트로피와 저장이 비활성화됩니다. 그래도 안전을 위해 반드시 별도 슬롯에 수동 저장한 뒤 재미용으로만 실행하고, 끝난 뒤 기존 세이브를 불러오세요!'
+      '해제 방법: 활성화된 치트 코드를 한 번 더 입력하면 꺼집니다. (차량 소환은 공통 접두사 ← ↑ → ↓ ←, 화면 필터는 공통 접두사 ↓ ↓ ↑ → → ↑ ← ←)',
+      '🚨 트로피·저장 안내: 치트를 켜도 세이브 파일의 트로피가 영구 차단되지는 않고 [치트가 켜진 현재 플레이 세션] 동안만 트로피와 저장이 비활성화됩니다. 안전을 위해 별도 슬롯에 수동 저장한 뒤 재미용으로만 실행하고, 끝난 뒤 기존 세이브를 불러오세요!'
+    ],
+    groups: [
+      { id: 'all', label: '전체 (61)' },
+      { id: 'instant', label: '⭐ 엔딩 즉시 (4)' },
+      { id: 'player', label: '👤 플레이어 (10)' },
+      { id: 'combat', label: '🔫 전투 (11)' },
+      { id: 'vehicle', label: '🚗 차량 소환 (21)' },
+      { id: 'env', label: '🌦️ 환경 (3)' },
+      { id: 'filter', label: '🎞️ 화면 필터 (16)' }
     ],
     codes: [
-      { name: '💰 현금 $250,000 지급', category: '즉시 해금 (엔딩)', input: '↑ → ↓ ← ↑ ← ↓ →', unlock: '메인 스토리 엔딩 클리어 즉시 사용 가능' },
-      { name: '👁️ 무한 포커스 (Unlimited Focus)', category: '즉시 해금 (엔딩)', input: '↓ ↑ ↑ ↓ ↑ ↓ ↑ ↓ ↑ →', unlock: '메인 스토리 엔딩 클리어 즉시 사용 가능' },
-      { name: '🌦️ 날씨 순환 변경 (Cycle Weather)', category: '즉시 해금 (엔딩)', input: '↓ → ↑ ↓ → ↑ →', unlock: '메인 스토리 엔딩 클리어 즉시 사용 가능' },
-      { name: '💥 공격 충격파 (Attack Force)', category: '즉시 해금 (엔딩)', input: '↓ ↑ ← ← → ↓ ↓ ↑ ↓', unlock: '메인 스토리 엔딩 클리어 즉시 사용 가능 (총알·근접 타격 시 적 날아감)' },
-      { name: '🍺 만취 모드 (Drunk Mode)', category: '플레이어 치트', input: '↑ ← → ↑ ↑ ← → ↑ ← →', unlock: '주류(술) 누적 $2,500 지출' },
-      { name: '🔫 최대 탄약 보충 (Max Ammo)', category: '무기 치트', input: '↓ ↑ → ↓ ← ← ↑ ↑ ↓ ←', unlock: '사격장 동메달 이상 20~25개 획득' },
-      { name: '🔫 무한 탄약 (Infinite Ammo)', category: '무기 치트', input: '↓ ↑ → ↓ ← ← ↑ ↓ ↓ ↓', unlock: '사격장 은메달 이상 25개 획득' },
-      { name: '🔫 재장전 없음 (No Reload)', category: '무기 치트', input: '↓ ↑ → ↓ ← ← ↑ ↓ ↓ ↑', unlock: '사격장 금메달 25개 획득' },
-      { name: '💣 모든 폭발 무기 지급 (All Explosive Weapons)', category: '전투 치트', input: '→ ↑ ← ↑ → ↑ ← ↑ ←', unlock: '수류탄 100회 투척' },
-      { name: '🔥 소이탄 (Incendiary Ammo)', category: '무기 치트', input: '↓ ↑ → ↓ ← ↓ ↑ → ↓ ↓', unlock: '화염 대미지로 적 100명 처치' },
-      { name: '🍾 폭발 화염병 (Exploding Bottles)', category: '전투 치트', input: '↓ ↑ ← ← → ↓ ↓ ↑ ←', unlock: '화염병(Molotov) 100회 투척' },
-      { name: '🛡️ 방탄복 즉시 지급 (Body Armor)', category: '플레이어 치트', input: '↓ ↑ ← ↑ ↑ ↑ ↑ ↑ ↓ ↓', unlock: '운동(Workout) 100회 완료' },
-      { name: '🚓 수배(Wanted) / 히트(Heat) 상승', category: '플레이어 치트', input: '← ↓ → ↓ ↑ → ↑ (수배) / ← ↓ → ↓ ↑ ↓ ↑ (히트)', unlock: '3성 수배 따돌리기 50회(수배) / 25회(히트)' },
-      { name: '🚗 차량 충격파 / 폭발 스포츠공', category: '전투 재미', input: '↓ ↑ ← ← → ↓ ← ↑ ↓ (차량) / ↓ ↑ ← ← → ↓ ↓ ↑ → (공)', unlock: '차량 적 처치 25회 / 폭발물 적 명중 20회' },
-      { name: '🚜 차량 소환 (부마줌 / 소방차 / 불도저)', category: '차량 소환', input: '← ↑ → ↓ ← ← ↑ ← (부마줌) · ← ↑ → ↓ ← → → ↑ (소방차) · ← ↑ → ↓ ← → → ↓ (불도저)', unlock: '쇼핑 챌린지 5개 / 도감 발견 등 (탱크·전투기·에메루스 등 21종 포함 총 61종)' }
+      // ① 플레이어 (10종)
+      { name: '💰 현금 $250,000 ($250,000)', group: 'player', instant: true, category: '플레이어 (엔딩 즉시)', input: '↑ → ↓ ← ↑ ← ↓ →', unlock: '메인 스토리 엔딩 클리어 즉시 해금' },
+      { name: '👁️ 무한 포커스 (Unlimited Focus)', group: 'player', instant: true, category: '플레이어 (엔딩 즉시)', input: '↓ ↑ ↑ ↓ ↑ ↓ ↑ ↓ ↑ →', unlock: '메인 스토리 엔딩 클리어 즉시 해금' },
+      { name: '🍺 만취 모드 (Drunk)', group: 'player', instant: false, category: '플레이어', input: '↑ ← → ↑ ↑ ← → ↑ ← →', unlock: '술(알코올) 구매 $2,500 누적' },
+      { name: '🚨 지역 히트 상승 (Raise Heat Level)', group: 'player', instant: false, category: '플레이어', input: '← ↓ → ↓ ↑ ↓ ↑', unlock: '3성 수배 따돌리기 25회' },
+      { name: '🚓 수배 단계 상승 (Raise Wanted Level)', group: 'player', instant: false, category: '플레이어', input: '← ↓ → ↓ ↑ → ↑', unlock: '3성 수배 따돌리기 50회' },
+      { name: '🪂 낙하 피해 무시 (No Fall Damage)', group: 'player', instant: false, category: '플레이어', input: '↓ ↑ ↑ ↑ ↑ ↑ ↑ ↑ ↓', unlock: '40피트(약 12m) 이상 자유낙하 생존 20회' },
+      { name: '🪂 낙하산 지급 (Parachute)', group: 'player', instant: false, category: '플레이어', input: '→ ↑ ← ↑ → ↑ ← ↑ →', unlock: '300피트(약 91m) 이상 스카이다이빙·베이스점프 50회' },
+      { name: '🛡️ 방탄복 지급 (Body Armor)', group: 'player', instant: false, category: '플레이어', input: '↓ ↑ ← ↑ ↑ ↑ ↑ ↑ ↓ ↓', unlock: '운동(Workout) 100회 완료' },
+      { name: '🔧 탑승 차량 즉시 수리 (Repair Vehicle)', group: 'player', instant: false, category: '플레이어', input: '→ ↓ ↓ → ↓ → → ↓', unlock: '포트 겔혼·머드 클럽·분 레이스 1위 10회' },
+      { name: '⚡ 무한 니트로 (Unlimited Nitrous)', group: 'player', instant: false, category: '플레이어', input: '→ ↓ ↓ → ↓ → → ←', unlock: '스턴트 점프 50회 완료' },
+
+      // ② 전투 (11종)
+      { name: '💥 공격 충격파 (Attack Force)', group: 'combat', instant: true, category: '전투 (엔딩 즉시)', input: '↓ ↑ ← ← → ↓ ↓ ↑ ↓', unlock: '메인 스토리 엔딩 클리어 즉시 해금 (타격·사격 시 적 날아감)' },
+      { name: '🔫 최대 탄약 보충 (Max Ammo)', group: 'combat', instant: false, category: '전투', input: '↓ ↑ → ↓ ← ← ↑ ↑ ↓ ←', unlock: '사격장 동메달 이상 25개 획득' },
+      { name: '🔫 무한 탄약 (Infinite Ammo)', group: 'combat', instant: false, category: '전투', input: '↓ ↑ → ↓ ← ← ↑ ↓ ↓ ↓', unlock: '사격장 은메달 이상 25개 획득' },
+      { name: '🔫 재장전 없음 (No Reload)', group: 'combat', instant: false, category: '전투', input: '↓ ↑ → ↓ ← ← ↑ ↓ ↓ ↑', unlock: '사격장 금메달 25개 획득' },
+      { name: '💣 모든 폭발 무기 지급 (All Explosive Weapons)', group: 'combat', instant: false, category: '전투', input: '→ ↑ ← ↑ → ↑ ← ↑ ←', unlock: '수류탄 투척 100회' },
+      { name: '🔥 소이탄 (Incendiary Ammo)', group: 'combat', instant: false, category: '전투', input: '↓ ↑ → ↓ ← ↓ ↑ → ↓ ↓', unlock: '적 화염 피해(불태우기) 100명' },
+      { name: '🍾 폭발 병 (Exploding Bottles)', group: 'combat', instant: false, category: '전투', input: '↓ ↑ ← ← → ↓ ↓ ↑ ←', unlock: '화염병(Molotov) 투척 100회' },
+      { name: '💥 폭발 샷건탄 (Explosive Shotgun)', group: 'combat', instant: false, category: '전투', input: '↓ ↑ → ↓ ← ↓ ↑ → ↓ ←', unlock: '폭발물로 적 명중 100명' },
+      { name: '🚀 호너스 대전차 런처 (Hauners H-AT)', group: 'combat', instant: false, category: '전투', input: '→ ↑ ← ↑ → ↑ ← ↑ ↑', unlock: '차량 파괴 100대' },
+      { name: '🏀 폭발 스포츠공 (Exploding Balls)', group: 'combat', instant: false, category: '전투', input: '↓ ↑ ← ← → ↓ ↓ ↑ →', unlock: '폭발물로 적 명중 20명' },
+      { name: '🚗 차량 충격파 (Vehicle Force)', group: 'combat', instant: false, category: '전투', input: '↓ ↑ ← ← → ↓ ← ↑ ↓', unlock: '차량으로 적 처치 25명' },
+
+      // ③ 차량 소환 (21종 — 공통 시작 ← ↑ → ↓ ←)
+      { name: '🚑 인터스테이트 구급차 (Interstate Ambulance)', group: 'vehicle', instant: false, category: '차량 소환', input: '← ↑ → ↓ ← → → →', unlock: '진행도(Progress) 도감에서 발견' },
+      { name: '🚤 에어보트 09 (Airboat 09)', group: 'vehicle', instant: false, category: '차량 소환', input: '← ↑ → ↓ ← ↓ ↑ →', unlock: '생존(Survival) 챌린지 5개 완료' },
+      { name: '🏎️ 브라바도 밴시 (Bravado Banshee)', group: 'vehicle', instant: false, category: '차량 소환', input: '← ↑ → ↓ ← → ↑ ←', unlock: '전투(Combat) 챌린지 전체 완료' },
+      { name: '🚲 터프 BMX 자전거 (Tuff BMX)', group: 'vehicle', instant: false, category: '차량 소환', input: '← ↑ → ↓ ← ← ↑ →', unlock: '피트니스(Fitness) 챌린지 5개 완료' },
+      { name: '🛵 마이바츠 부마줌 (Maibatsu Boomazoom)', group: 'vehicle', instant: false, category: '차량 소환', input: '← ↑ → ↓ ← ← ↑ ←', unlock: '쇼핑(Shopping) 챌린지 5개 완료' },
+      { name: '🏍️ 나가사키 카본 RS (Nagasaki Carbon RS)', group: 'vehicle', instant: false, category: '차량 소환', input: '← ↑ → ↓ ← ← ↑ ↑', unlock: '탐험(Exploration) 챌린지 전체 완료' },
+      { name: '🚘 ’65 바피드 도미네이터 (’65 Vapid Dominator)', group: 'vehicle', instant: false, category: '차량 소환', input: '← ↑ → ↓ ← → ← →', unlock: '피트니스(Fitness) 챌린지 전체 완료' },
+      { name: '🏎️ 프로겐 에메루스 (Progen Emerus)', group: 'vehicle', instant: false, category: '차량 소환', input: '← ↑ → ↓ ← → ↑ →', unlock: '차량(Vehicle) 챌린지 전체 완료' },
+      { name: '🦩 튜브 플라밍고 (Inflatable Flamingo)', group: 'vehicle', instant: false, category: '차량 소환', input: '← ↑ → ↓ ← ↓ ↑ ↓', unlock: '코카인 플라밍고 50개 파괴' },
+      { name: '🚒 MTL 펌퍼 소방차 (MTL Pumper)', group: 'vehicle', instant: false, category: '차량 소환', input: '← ↑ → ↓ ← → → ↑', unlock: '진행도(Progress) 도감에서 발견' },
+      { name: '🚕 바피드 스태니어 G2 택시 (Stanier G2 Taxi)', group: 'vehicle', instant: false, category: '차량 소환', input: '← ↑ → ↓ ← → → ←', unlock: '스포츠(Sports) 챌린지 5개 완료' },
+      { name: '✈️ 호너스 P-996 레이저 전투기 (P-996 Lazer)', group: 'vehicle', instant: false, category: '차량 소환', input: '← ↑ → ↓ ← ↑ ↑ ↓', unlock: '모든 챌린지 완료 (최강 전투기!)' },
+      { name: '🚜 HVY 불도저 (HVY Bulldozer)', group: 'vehicle', instant: false, category: '차량 소환', input: '← ↑ → ↓ ← → → ↓', unlock: '진행도(Progress) 도감에서 발견' },
+      { name: '🛩️ 랩윙 말라드 곡예기 (Lapwing Mallard)', group: 'vehicle', instant: false, category: '차량 소환', input: '← ↑ → ↓ ← ↑ ↑ ↑', unlock: '차량(Vehicle) 챌린지 5개 완료' },
+      { name: '⛳ 브림스톤 골프카트 (Brimstone Golfer)', group: 'vehicle', instant: false, category: '차량 소환', input: '← ↑ → ↓ ← → ↑ ↓', unlock: '스포츠(Sports) 챌린지 전체 완료' },
+      { name: '🛡️ 호너스 라이노 탱크 (Hauners Rhino Tank)', group: 'vehicle', instant: false, category: '차량 소환', input: '← ↑ → ↓ ← → ← ↑', unlock: '생존(Survival) 챌린지 전체 완료 (전차!)' },
+      { name: '🏍️ 마이바츠 산체스 (Maibatsu Sanchez)', group: 'vehicle', instant: false, category: '차량 소환', input: '← ↑ → ↓ ← ← → ↑', unlock: '범죄(Criminal) 챌린지 5개 완료' },
+      { name: '🚁 나가사키 시 스패로우 (Nagasaki Sea Sparrow)', group: 'vehicle', instant: false, category: '차량 소환', input: '← ↑ → ↓ ← ↑ ↑ →', unlock: '탐험(Exploration) 챌린지 5개 완료 (수상 헬기)' },
+      { name: '🚤 스피더 700 GT 보트 (Speeder 700 GT)', group: 'vehicle', instant: false, category: '차량 소환', input: '← ↑ → ↓ ← ↓ ↑ ↑', unlock: '전투(Combat) 챌린지 5개 완료' },
+      { name: '🏎️ 트루페이드 트랙스 (Truffade Thrax)', group: 'vehicle', instant: false, category: '차량 소환', input: '← ↑ → ↓ ← → ↑ ↑', unlock: '쇼핑(Shopping) 챌린지 전체 완료 (슈퍼카)' },
+      { name: '🏍️ 웨스턴 좀비 보버 (Western Zombie Bobber)', group: 'vehicle', instant: false, category: '차량 소환', input: '← ↑ → ↓ ← ← ↑ ↓', unlock: '범죄(Criminal) 챌린지 전체 완료' },
+
+      // ④ 환경 (3종)
+      { name: '🌦️ 날씨 순환 변경 (Cycle Weather)', group: 'env', instant: true, category: '환경 (엔딩 즉시)', input: '↓ → ↑ ↓ → ↑ →', unlock: '전체 지도 밝히기 / 메인 스토리 엔딩 완료 (※ 정품판 눈 날씨 없음)' },
+      { name: '⏩ 시간 앞으로 감기 (Move Time Forward)', group: 'env', instant: false, category: '환경', input: '↓ → ↑ ↓ → ↑ ↑', unlock: '명품 시계 10개 획득' },
+      { name: '⏸️ 시간대 일시 정지 (Pause Time of Day)', group: 'env', instant: false, category: '환경', input: '↓ → ↑ ↓ → ↑ ←', unlock: '명품 시계 20개 획득' },
+
+      // ⑤ 화면 필터 (16종 — 공통 시작 ↓ ↓ ↑ → → ↑ ← ←)
+      { name: '🌅 골든 아워 (Golden Hour)', group: 'filter', instant: false, category: '화면 필터', input: '↓ ↓ ↑ → → ↑ ← ← ↑ ↑', unlock: '파트너와 손잡고 걷기(R2) 총 4시간 누적' },
+      { name: '❄️ 파우더 슈가 (Powdered Sugar)', group: 'filter', instant: false, category: '화면 필터', input: '↓ ↓ ↑ → → ↑ ← ← ↑ →', unlock: '우주 잔해(Space Debris) 전부 스캔' },
+      { name: '📷 핀홀 (Pinhole)', group: 'filter', instant: false, category: '화면 필터', input: '↓ ↓ ↑ → → ↑ ← ← ↑ ↓', unlock: '파트너와 함께 갱단 불법 거점 25곳 소탕' },
+      { name: '🌴 네온 정글 (Neon Jungle)', group: 'filter', instant: false, category: '화면 필터', input: '↓ ↓ ↑ → → ↑ ← ← ↑ ←', unlock: '걸리팝(Girlypop) 차량 16대 수집·발견' },
+      { name: '🎞️ 예스터이어 (Yesteryear)', group: 'filter', instant: false, category: '화면 필터', input: '↓ ↓ ↑ → → ↑ ← ← → ↑', unlock: '리지웨이(Ridgway) 발견' },
+      { name: '🌋 대격변 (Cataclysm)', group: 'filter', instant: false, category: '화면 필터', input: '↓ ↓ ↑ → → ↑ ← ← → →', unlock: '마사의 바모스(Martha’s Vamos) 이벤트 완료' },
+      { name: '📼 비디오테이프 (Videotape)', group: 'filter', instant: false, category: '화면 필터', input: '↓ ↓ ↑ → → ↑ ← ← → ↓', unlock: '파트너와 함께 활동 50회 완료' },
+      { name: '🪞 다크 미러 (Dark Mirror)', group: 'filter', instant: false, category: '화면 필터', input: '↓ ↓ ↑ → → ↑ ← ← → ←', unlock: '차량 매각 누적 $500,000 달성' },
+      { name: '🌀 편두통 (Migraine)', group: 'filter', instant: false, category: '화면 필터', input: '↓ ↓ ↑ → → ↑ ← ← ↓ ↑', unlock: '6성 수배 상태에서 6분 생존' },
+      { name: '🏠 돌하우스 (Dollhouse)', group: 'filter', instant: false, category: '화면 필터', input: '↓ ↓ ↑ → → ↑ ← ← ↓ →', unlock: '파트너와 함께 8시간 활동 누적' },
+      { name: '🫧 버블검 (Bubblegum)', group: 'filter', instant: false, category: '화면 필터', input: '↓ ↓ ↑ → → ↑ ← ← ↓ ↓', unlock: '플라밍고스(Flamingos) 수집 카드 24장 수집' },
+      { name: '⏭️ 패스트 포워드 (Fast Forward)', group: 'filter', instant: false, category: '화면 필터', input: '↓ ↓ ↑ → → ↑ ← ← ↓ ←', unlock: '명상(Meditation) 50회 완료' },
+      { name: '🐟 어안 렌즈 (Fisheye)', group: 'filter', instant: false, category: '화면 필터', input: '↓ ↓ ↑ → → ↑ ← ← ← ↑', unlock: '낚시로 물고기 100마리 포획' },
+      { name: '🌇 빛바랜 영광 (Faded Glory)', group: 'filter', instant: false, category: '화면 필터', input: '↓ ↓ ↑ → → ↑ ← ← ← →', unlock: '파트너와 함께 상점 털이 50회 완료' },
+      { name: '👾 픽셀 아트 (Pixel Art)', group: 'filter', instant: false, category: '화면 필터', input: '↓ ↓ ↑ → → ↑ ← ← ← ↓', unlock: '수집품 매각 누적 $250,000 달성' },
+      { name: '🔥 헬스케이프 (Hellscape)', group: 'filter', instant: false, category: '화면 필터', input: '↓ ↓ ↑ → → ↑ ← ← ← ←', unlock: '경찰차 100대 탈취' }
     ]
   }
 };
